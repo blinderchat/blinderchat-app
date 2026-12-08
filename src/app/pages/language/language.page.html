@@ -1,0 +1,27 @@
+<ion-content class="container">
+	<div class="pantalla" [class.ios]="utilities?.getPlatform() === 'ios'">
+
+		<div class="cabeza">
+			<div class="brillo"></div>
+			<img class="logo" src="assets/imgs/logo.png" alt="Blinder Chat">
+			<p class="titulo">{{ 'selecciona-idioma' | translate }}</p>
+			<p class="subtitulo">{{ 'li-subtitulo' | translate }}</p>
+		</div>
+
+		<div class="bc-lista idiomas">
+			<button type="button" class="bc-fila" *ngFor="let i of idiomas"
+					[class.activa]="idioma === i.codigo" (click)="seleccionarIdioma(i.codigo)">
+				<img class="bandera" [src]="i.bandera" alt="">
+				<div class="bc-fila-textos">
+					<p class="bc-fila-titulo">{{ i.nombre }}</p>
+					<p class="bc-fila-sub">{{ i.ingles }}</p>
+				</div>
+				<ion-icon [name]="idioma === i.codigo ? 'checkmark-circle' : 'ellipse-outline'"></ion-icon>
+			</button>
+		</div>
+
+		<button type="button" class="bc-boton continuar" [disabled]="!idioma" (click)="redirect()">
+			{{ 'aceptar-continuar' | translate }}<ion-icon name="arrow-forward"></ion-icon>
+		</button>
+	</div>
+</ion-content>

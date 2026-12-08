@@ -1,0 +1,277 @@
+﻿@font-face {
+  font-family: inter;
+  src: url(/assets/fonts/Inter-Regular.ttf);
+}
+
+
+ion-content {
+  --background: #0F0F0F;
+  --ion-content-scroll-y: true;
+}
+
+
+/*
+ * =========================================================
+ * HEADER
+ *
+ * Misma altura que CHATS
+ * =========================================================
+ */
+
+.header {
+  width: 100%;
+  height: 13vh;
+  background-color: #007AEA;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+
+  &.ios {
+    height: 120px;
+  }
+}
+
+
+.name-container {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+
+.name {
+  font-family: inter;
+  color: white;
+  font-size: 23px;
+
+  margin: 0 0 10px 20px;
+
+  max-width: 200px;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  &.ios {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+}
+
+
+/*
+ * =========================================================
+ * CONTENIDO
+ * =========================================================
+ */
+
+.container {
+  margin-top: 50px;
+
+  --background: #0F0F0F;
+  width: 100%;
+  height: 100%;
+}
+
+
+.logo {
+  width: 22%;
+  margin-top: 20px;
+  margin-left: 38%;
+}
+
+
+/*
+ * =========================================================
+ * CHECKBOX
+ * =========================================================
+ */
+
+ion-checkbox {
+  flex-shrink: 0;
+  transform: scale(1.15);
+  margin: 0 20px 0 auto;
+}
+
+.checked-actual {
+  flex-shrink: 0;
+  transform: scale(1.15);
+  margin: 0 20px 0 auto;
+}
+
+
+ion-checkbox::part(container) {
+  border-radius: 10px;
+  border: 1px solid #A2A3A3;
+  --background: #292929;
+}
+
+
+/*
+ * =========================================================
+ * IDIOMAS
+ * =========================================================
+ */
+
+.content-actual {
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+
+.content {
+  display: flex;
+  align-items: center;
+  margin-right: 155px;
+}
+
+
+.country {
+  width: 35px;
+  position: relative;
+  order: -1;
+  margin-left: 22px;
+}
+
+
+.language {
+  text-transform: capitalize;
+  font-family: inter;
+  color: #A2A3A3;
+  letter-spacing: 0px;
+  margin-left: 22px;
+  font-size: 14px;
+}
+
+
+.bt {
+  width: 90%;
+  border-radius: 5px;
+  background-color: #292929;
+
+  margin-left: 17px;
+
+  height: 63px;
+
+  border: none;
+
+  transition: border-color 0.3s ease;
+
+  display: inline-flex;
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+
+.bt.checked {
+  border: 2px solid #007AEA;
+}
+
+
+.container-languages {
+  display: flex;
+  align-items: center;
+}
+
+
+/*
+ * =========================================================
+ * TEXTOS
+ * =========================================================
+ */
+
+.actual {
+  margin-top: 30px;
+  margin-bottom: 25px;
+
+  text-transform: inherit;
+
+  font-family: inter;
+
+  color: white;
+
+  letter-spacing: 0px;
+
+  font-size: 14px;
+
+  margin-left: 20px;
+}
+
+
+.cambiar {
+  margin-bottom: 25px;
+
+  text-transform: inherit;
+
+  font-family: inter;
+
+  color: white;
+
+  letter-spacing: 0px;
+
+  font-size: 14px;
+
+  margin-left: 20px;
+}
+
+
+/*
+ * =========================================================
+ * BOTÃ“N ACEPTAR
+ * =========================================================
+ */
+
+.aceptar {
+  text-transform: inherit;
+
+  font-family: inter;
+
+  letter-spacing: 0px;
+
+  width: 89%;
+
+  margin-left: 18px;
+
+  height: 50px;
+
+  margin-top: 30px;
+
+  --background: #007AEA;
+}
+
+
+ion-fab {
+  margin: 20px;
+}
+
+
+.checkbox-en.ios {
+  margin-left: 10px;
+}
+
+/* Alineación uniforme de las opciones de idioma */
+.bt {
+  box-sizing: border-box;
+}
+
+.content,
+.content-actual {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.content {
+  margin-right: 0;
+}
+
+.content-actual {
+  justify-content: flex-start;
+}
+
+.language {
+  min-width: 0;
+}

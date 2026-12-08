@@ -1,0 +1,28 @@
+<ion-content>
+	<div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+		<div class="header-row">
+			<ion-icon class="volver" name="arrow-back-outline" routerLink="/opciones" aria-label="Volver"></ion-icon>
+			<p class="title">{{'cambiar-contrasenia' | translate}}</p>
+		</div>
+	</div>
+
+	<div class="main-wrap">
+
+
+		<form action="" *ngIf="form" [formGroup]="form" (ngSubmit)="submitForm()">
+			<div class="plus">
+				<ion-button class="bt-check" type="submit" [disabled]="!form?.valid"><ion-icon
+						src="assets/icon/tick.svg" class="check"></ion-icon></ion-button>
+			</div>
+
+			<p class="label">{{'nueva-contrasenia' | translate}}</p>
+			<input type="password" id="pass" formControlName="password">
+			<ion-icon id="eye" src="assets/icon/eye-close.svg" (click)="passwordVisibility()"></ion-icon>
+
+			<p class="label">{{'repetir-contrasenia' | translate}}</p>
+			<input type="password" id="repeat-pass" formControlName="password_confirm">
+			<ion-icon id="repeat-eye" src="assets/icon/eye-close.svg" (click)="repeatPasswordVisibility()"></ion-icon>
+		</form>
+
+	</div>
+</ion-content>

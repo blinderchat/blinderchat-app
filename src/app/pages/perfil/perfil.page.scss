@@ -1,0 +1,21 @@
+ion-content {
+  --background: #0F0F0F;
+}
+
+.falta {
+  color: #FF6B60 !important;
+}
+
+.cifrado {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 18px 2px;
+
+  ion-icon { font-size: 16px; color: #4CD964; }
+}
+
+.estado-vacio {
+  color: #8E8E93 !important;
+  font-style: italic;
+}

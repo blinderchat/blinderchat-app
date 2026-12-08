@@ -1,0 +1,194 @@
+ion-content {
+  --background: #0F0F0F;
+}
+
+.contenido {
+  width: 90%;
+  max-width: 520px;
+  margin: 24px auto 40px;
+  font-family: 'DMSans-Regular';
+}
+
+.intro {
+  margin: 0 0 20px;
+  color: #a9a9a9;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tarjeta {
+  margin-bottom: 18px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: #1a1a1a;
+  border: 1px solid #262626;
+
+  &.bloqueada .cabecera-tarjeta {
+    opacity: 0.5;
+  }
+}
+
+.cabecera-tarjeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.icono {
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+
+  &.azul { background: rgba(0, 122, 234, 0.16); color: #4FA8FF; }
+  &.rojo { background: rgba(255, 65, 65, 0.14); color: #FF5A5A; }
+}
+
+.textos {
+  flex: 1;
+  min-width: 0;
+
+  .titulo { margin: 0 0 3px; color: white; font-size: 17px; }
+  .descripcion { margin: 0; color: #9a9a9a; font-size: 13px; line-height: 1.4; }
+}
+
+ion-toggle {
+  flex-shrink: 0;
+  --background: #3a3a3a;
+  --background-checked: #007AEA;
+  --handle-background: white;
+  --handle-background-checked: white;
+
+  &.peligro { --background-checked: #E53935; }
+}
+
+.estado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #262626;
+}
+
+.pastilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+
+  &.activo { background: rgba(52, 199, 89, 0.14); color: #4CD964; }
+  &.peligro { background: rgba(255, 65, 65, 0.14); color: #FF6B6B; }
+}
+
+.enlace {
+  background: none;
+  border: none;
+  padding: 6px 0;
+  color: #4FA8FF;
+  font-family: 'DMSans-Regular';
+  font-size: 14px;
+}
+
+.requisito {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  color: #9a9a9a;
+  font-size: 13px;
+}
+
+.formulario {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid #262626;
+
+  label {
+    display: block;
+    margin: 6px 0 10px;
+    color: #cfcfcf;
+    font-size: 13px;
+  }
+}
+
+// Seis casillas; el input real va encima, transparente
+.pin {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+
+  span {
+    flex: 1;
+    max-width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #111;
+    border: 1px solid #333;
+    position: relative;
+
+    &.actual { border-color: #007AEA; }
+
+    &.llena::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      margin: -6px 0 0 -6px;
+      border-radius: 50%;
+      background: white;
+    }
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    border: none;
+    font-size: 16px;
+    caret-color: transparent;
+  }
+}
+
+.consejo {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 4px;
+  color: #8a8a8a;
+  font-size: 12px;
+  line-height: 1.4;
+
+  ion-icon { flex-shrink: 0; font-size: 16px; }
+}
+
+.botones {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+
+  button {
+    flex: 1;
+    height: 46px;
+    border-radius: 12px;
+    border: none;
+    font-family: 'DMSans-Regular';
+    font-size: 15px;
+  }
+
+  .secundario { background: #2a2a2a; color: white; }
+  .primario { background: #007AEA; color: white; }
+  .primario.peligro { background: #E53935; }
+  .primario:disabled { opacity: 0.4; }
+}

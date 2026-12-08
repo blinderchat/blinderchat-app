@@ -1,0 +1,58 @@
+<ion-content>
+
+	<div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+		<div class="header-row">
+			<ion-icon class="volver" name="arrow-back-outline" routerLink="/detalle-chat"></ion-icon>
+			<p class="title">{{ 'opciones-chat' | translate }}</p>
+		</div>
+	</div>
+
+
+	<div class="bc-contenido">
+
+		<div class="bc-lista">
+			<button type="button" class="bc-fila" (click)="navigateToVerContacto(usuario)">
+				<ion-icon name="person-circle-outline"></ion-icon>
+				<div class="bc-fila-textos"><p class="bc-fila-titulo">{{ 'ver-contacto' | translate }}</p></div>
+				<ion-icon name="chevron-forward"></ion-icon>
+			</button>
+			<button type="button" class="bc-fila" *ngIf="destinatarioId" (click)="verCodigoSeguridad()">
+				<ion-icon name="shield-checkmark-outline"></ion-icon>
+				<div class="bc-fila-textos">
+					<p class="bc-fila-titulo">{{ 'cs-titulo' | translate }}</p>
+					<p class="bc-fila-sub">{{ 'cs-sub' | translate }}</p>
+				</div>
+				<ion-icon name="chevron-forward"></ion-icon>
+			</button>
+		</div>
+
+		<p class="bc-seccion">{{ 'dc-zona-peligro' | translate }}</p>
+		<div class="bc-lista destruir" *ngIf="destinatarioId && !usuario?.es_staff">
+			<button type="button" class="bc-fila" (click)="moderacion.denunciar(destinatarioId)">
+				<ion-icon name="flag-outline"></ion-icon>
+				<div class="bc-fila-textos">
+					<p class="bc-fila-titulo">{{ 'reportar-usuario' | translate }}</p>
+					<p class="bc-fila-sub">{{ 'mod-denunciar-sub' | translate }}</p>
+				</div>
+			</button>
+			<button type="button" class="bc-fila" (click)="moderacion.bloquear(destinatarioId)">
+				<ion-icon name="ban-outline"></ion-icon>
+				<div class="bc-fila-textos">
+					<p class="bc-fila-titulo">{{ 'bloquear-usuario' | translate }}</p>
+					<p class="bc-fila-sub">{{ 'mod-bloquear-sub' | translate }}</p>
+				</div>
+			</button>
+		</div>
+		<div class="bc-lista destruir">
+			<button type="button" class="bc-fila" (click)="confirmarEliminarRegistros(idChat)">
+				<ion-icon name="flame"></ion-icon>
+				<div class="bc-fila-textos">
+					<p class="bc-fila-titulo">{{ 'dc-destruir' | translate }}</p>
+					<p class="bc-fila-sub">{{ 'dc-destruir-sub' | translate }}</p>
+				</div>
+			</button>
+		</div>
+
+	</div>
+
+</ion-content>

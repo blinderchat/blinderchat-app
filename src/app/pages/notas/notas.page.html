@@ -1,0 +1,154 @@
+<ion-content>
+  <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+    <div class="header-row">
+      <ion-icon class="volver" name="arrow-back-outline" (click)="volver()"></ion-icon>
+      <p class="title">{{ titulo }}</p>
+      <ion-icon class="accion" *ngIf="modo === 'lista'" name="add-circle-outline" (click)="nueva()" [attr.aria-label]="'nt-nueva' | translate"></ion-icon>
+      <ion-icon class="accion" *ngIf="modo === 'editor'" name="trash-outline" (click)="borrar()" [attr.aria-label]="'grupos-eliminar' | translate"></ion-icon>
+    </div>
+  </div>
+
+  <!-- Cargando -->
+  <div class="bc-contenido centrado" *ngIf="modo === 'cargando'">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+  <!-- Crear la contraseña de las notas (primera vez) -->
+  <div class="bc-contenido" *ngIf="modo === 'crear'">
+    <div class="bc-ficha">
+      <div class="candado"><ion-icon name="lock-closed"></ion-icon></div>
+      <p class="bc-ficha-nombre">{{ 'nt-crear-titulo' | translate }}</p>
+      <p class="bc-ficha-sub">{{ 'nt-crear-texto' | translate }}</p>
+    </div>
+
+    <form (ngSubmit)="crearClave()">
+      <div class="bc-campo">
+        <label>{{ 'nt-contrasena' | translate }}</label>
+        <div class="bc-input">
+          <ion-icon name="key-outline"></ion-icon>
+          <input [type]="verPass ? 'text' : 'password'" [(ngModel)]="pass" name="pass" autocomplete="new-password">
+          <button type="button" class="bc-ojo" (click)="verPass = !verPass"><ion-icon [name]="verPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon></button>
+        </div>
+        <p class="bc-ayuda">{{ 'nt-minimo' | translate }}</p>
+      </div>
+      <div class="bc-campo">
+        <label>{{ 'nt-repetir' | translate }}</label>
+        <div class="bc-input">
+          <ion-icon name="key-outline"></ion-icon>
+          <input [type]="verPass ? 'text' : 'password'" [(ngModel)]="pass2" name="pass2" autocomplete="new-password">
+        </div>
+        <p class="bc-error" *ngIf="pass2 && pass !== pass2">{{ 'nt-error-coinciden' | translate }}</p>
+      </div>
+
+      <div class="aviso">
+        <ion-icon name="warning-outline"></ion-icon>
+        <span>{{ 'nt-aviso-olvido' | translate }}</span>
+      </div>
+
+      <button type="submit" class="bc-boton" [disabled]="ocupado || pass.length < 6 || pass !== pass2">
+        <ion-spinner *ngIf="ocupado" name="crescent"></ion-spinner>
+        <ng-container *ngIf="!ocupado"><ion-icon name="lock-closed-outline"></ion-icon>{{ 'nt-crear-boton' | translate }}</ng-container>
+      </button>
+    </form>
+  </div>
+
+  <!-- Desbloquear -->
+  <div class="bc-contenido" *ngIf="modo === 'desbloquear'">
+    <div class="bc-ficha">
+      <div class="candado"><ion-icon name="lock-closed"></ion-icon></div>
+      <p class="bc-ficha-nombre">{{ 'nt-bloqueadas' | translate }}</p>
+      <p class="bc-ficha-sub">{{ 'nt-desbloquear-texto' | translate }}</p>
+    </div>
+
+    <form (ngSubmit)="desbloquear()">
+      <div class="bc-campo">
+        <div class="bc-input">
+          <ion-icon name="key-outline"></ion-icon>
+          <input [type]="verPass ? 'text' : 'password'" [(ngModel)]="pass" name="pass" autocomplete="current-password"
+                 [placeholder]="'nt-contrasena' | translate">
+          <button type="button" class="bc-ojo" (click)="verPass = !verPass"><ion-icon [name]="verPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon></button>
+        </div>
+      </div>
+
+      <button type="submit" class="bc-boton" [disabled]="ocupado || !pass">
+        <ion-spinner *ngIf="ocupado" name="crescent"></ion-spinner>
+        <ng-container *ngIf="!ocupado"><ion-icon name="lock-open-outline"></ion-icon>{{ 'nt-abrir' | translate }}</ng-container>
+      </button>
+    </form>
+
+    <button type="button" class="enlace" (click)="olvidada()">{{ 'nt-olvidada' | translate }}</button>
+  </div>
+
+  <!-- Lista de notas -->
+  <div class="bc-contenido" *ngIf="modo === 'lista'">
+    <div class="bc-campo" *ngIf="notas.length > 3">
+      <div class="bc-input">
+        <ion-icon name="search-outline"></ion-icon>
+        <input type="search" [(ngModel)]="busqueda" [placeholder]="'nt-buscar' | translate" autocomplete="off">
+      </div>
+    </div>
+
+    <div class="nota" *ngFor="let nota of filtradas" (click)="abrir(nota)">
+      <p class="nota-titulo">{{ nota.titulo || ('nt-sin-titulo' | translate) }}</p>
+      <p class="nota-texto" *ngIf="resumen(nota)">{{ resumen(nota) }}</p>
+      <p class="nota-fecha">{{ nota.actualizada | date: 'd MMM y, HH:mm' }}</p>
+    </div>
+
+    <p class="bc-ayuda" *ngIf="notas.length && !filtradas.length">{{ 'grupos-sin-coincidencias' | translate: { busqueda: busqueda } }}</p>
+
+    <div class="bc-vacio" *ngIf="!notas.length">
+      <ion-icon name="document-lock-outline"></ion-icon>
+      <p>{{ 'nt-vacio' | translate }}</p>
+      <button type="button" class="bc-boton" (click)="nueva()"><ion-icon name="add"></ion-icon>{{ 'nt-nueva' | translate }}</button>
+    </div>
+
+    <p class="bc-ayuda pie"><ion-icon name="shield-checkmark-outline"></ion-icon>{{ 'nt-cifradas' | translate }}</p>
+    <button type="button" class="enlace" (click)="modo = 'cambiar'">{{ 'nt-cambiar-clave' | translate }}</button>
+  </div>
+
+  <!-- Editor -->
+  <div class="bc-contenido editor" *ngIf="modo === 'editor' && editando">
+    <input class="editor-titulo" type="text" [(ngModel)]="editando.titulo" maxlength="120" [placeholder]="'nt-titulo-ph' | translate">
+    <textarea class="editor-texto" [(ngModel)]="editando.texto" [placeholder]="'nt-texto-ph' | translate"></textarea>
+
+    <button type="button" class="bc-boton" [disabled]="ocupado" (click)="guardar()">
+      <ion-spinner *ngIf="ocupado" name="crescent"></ion-spinner>
+      <ng-container *ngIf="!ocupado"><ion-icon name="checkmark"></ion-icon>{{ 'nt-guardar' | translate }}</ng-container>
+    </button>
+  </div>
+
+  <!-- Cambiar contraseña de notas -->
+  <div class="bc-contenido" *ngIf="modo === 'cambiar'">
+    <p class="bc-intro">{{ 'nt-cambiar-texto' | translate }}</p>
+    <form (ngSubmit)="cambiarClave()">
+      <div class="bc-campo">
+        <label>{{ 'nt-actual' | translate }}</label>
+        <div class="bc-input">
+          <ion-icon name="key-outline"></ion-icon>
+          <input [type]="verPass ? 'text' : 'password'" [(ngModel)]="passActual" name="actual" autocomplete="current-password">
+          <button type="button" class="bc-ojo" (click)="verPass = !verPass"><ion-icon [name]="verPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon></button>
+        </div>
+      </div>
+      <div class="bc-campo">
+        <label>{{ 'nt-nueva-clave' | translate }}</label>
+        <div class="bc-input">
+          <ion-icon name="key-outline"></ion-icon>
+          <input [type]="verPass ? 'text' : 'password'" [(ngModel)]="pass" name="pass" autocomplete="new-password">
+        </div>
+        <p class="bc-ayuda">{{ 'nt-minimo' | translate }}</p>
+      </div>
+      <div class="bc-campo">
+        <label>{{ 'nt-repetir' | translate }}</label>
+        <div class="bc-input">
+          <ion-icon name="key-outline"></ion-icon>
+          <input [type]="verPass ? 'text' : 'password'" [(ngModel)]="pass2" name="pass2" autocomplete="new-password">
+        </div>
+        <p class="bc-error" *ngIf="pass2 && pass !== pass2">{{ 'nt-error-coinciden' | translate }}</p>
+      </div>
+      <button type="submit" class="bc-boton" [disabled]="ocupado || !passActual || pass.length < 6 || pass !== pass2">
+        <ion-spinner *ngIf="ocupado" name="crescent"></ion-spinner>
+        <ng-container *ngIf="!ocupado">{{ 'nt-cambiar-clave' | translate }}</ng-container>
+      </button>
+    </form>
+  </div>
+</ion-content>

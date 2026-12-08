@@ -1,0 +1,63 @@
+ion-content {
+  --background: #0F0F0F;
+}
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.opcion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px 12px;
+  border-radius: 16px;
+  border: 1px solid #262626;
+  background: #1a1a1a;
+  color: white;
+  font-family: 'DMSans-Regular';
+
+  img {
+    width: 64px;
+    height: 64px;
+    border-radius: 15px;
+    background: #222;
+  }
+
+  .nombre {
+    font-size: 13px;
+  }
+
+  .marca {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    color: #4FA8FF;
+    font-size: 20px;
+  }
+
+  &.activa {
+    border-color: #007AEA;
+    background: rgba(0, 122, 234, 0.1);
+  }
+}
+
+.calc {
+  margin-top: 16px;
+
+  .bc-boton { margin-top: 14px; }
+}
+
+.nota {
+  display: flex;
+  gap: 6px;
+  margin-top: 18px;
+  line-height: 1.5;
+
+  ion-icon { flex-shrink: 0; font-size: 16px; }
+}

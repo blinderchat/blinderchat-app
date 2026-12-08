@@ -1,0 +1,76 @@
+.container {
+  --background: #0F0F0F;
+}
+
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  width: 90%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 6vh 0 calc(24px + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  font-family: 'DMSans-Regular';
+
+  &.ios { padding-top: 9vh; }
+}
+
+.cabeza {
+  position: relative;
+  text-align: center;
+  margin-bottom: 26px;
+
+  .brillo {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    width: 260px;
+    height: 260px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(0, 122, 234, 0.28) 0%, rgba(0, 122, 234, 0) 70%);
+    pointer-events: none;
+  }
+
+  .logo {
+    position: relative;
+    width: 128px;
+  }
+
+  .titulo {
+    margin: 22px 0 6px;
+    color: white;
+    font-size: 26px;
+  }
+
+  .subtitulo {
+    margin: 0;
+    color: #8a8a8a;
+    font-size: 14px;
+  }
+}
+
+.idiomas .bc-fila {
+  padding: 14px;
+}
+
+.bandera {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.continuar {
+  margin-top: auto;
+  position: sticky;
+  bottom: 20px;
+
+  ion-icon { order: 2; }
+}
+
+// Separación entre la lista y el botón cuando hay poco alto
+.idiomas {
+  margin-bottom: 24px;
+}

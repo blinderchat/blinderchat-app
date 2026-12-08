@@ -1,0 +1,7 @@
+{
+  "name": "Blinder Chat",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

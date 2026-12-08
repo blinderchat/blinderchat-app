@@ -1,0 +1,30 @@
+ion-content {
+  --background: #0F0F0F;
+
+  .main-wrap {
+    width: 90%;
+    margin: 0 auto;
+    padding: 20px 0 40px;
+    box-sizing: border-box;
+  }
+
+  .intro {
+    font-family: 'DMSans-Regular';
+    font-size: 17px;
+    color: #007AEA;
+    margin: 0 0 18px;
+  }
+
+  .puntos {
+    margin: 0;
+    padding-left: 22px;
+
+    li {
+      font-family: 'DMSans-Regular';
+      font-size: 15px;
+      line-height: 1.6;
+      color: #E4E4E4;
+      margin-bottom: 16px;
+    }
+  }
+}

@@ -1,0 +1,54 @@
+<ion-content>
+        <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+        	<div class="header-row">
+        		<ion-icon class="volver" name="arrow-back-outline" (click)="volver()" [attr.aria-label]="'grupos-volver' | translate"></ion-icon>
+        		<p class="title">{{ grupo?.nombre || ('opciones-grupo' | translate) }}</p>
+        	</div>
+        </div>
+
+        <div class="main-wrap">
+
+                <p class="descripcion" *ngIf="grupo?.descripcion">{{ grupo.descripcion }}</p>
+
+                <div class="cifrado">
+                        <ion-icon name="lock-closed"></ion-icon>
+                        <span>{{ 'grupos-aviso-cifrado-grupo' | translate }}</span>
+                </div>
+
+                <!-- Notificaciones del grupo (solo para mí) -->
+                <div class="silenciar">
+                        <ion-icon [name]="silenciado ? 'notifications-off-outline' : 'notifications-outline'"></ion-icon>
+                        <span class="texto">{{ 'grupos-silenciar' | translate }}</span>
+                        <ion-toggle [checked]="silenciado" [disabled]="cambiandoSilencio"
+                                    (ionChange)="cambiarSilencio($any($event).detail.checked)"></ion-toggle>
+                </div>
+
+                <!-- Miembros -->
+                <p class="seccion">{{ (miembros.length === 1 ? 'grupos-miembro' : 'grupos-miembros') | translate: { n: miembros.length } }}</p>
+                <div class="miembro" *ngFor="let miembro of miembros">
+                        <div class="inicial">{{ (miembro.name || '?').charAt(0).toUpperCase() }}</div>
+                        <span class="nombre">{{ miembro.id === miId ? ('grupos-tu' | translate) : miembro.name }}</span>
+                        <span class="etiqueta" *ngIf="miembro.es_creador">{{ 'grupos-creador' | translate }}</span>
+                </div>
+
+                <div class="opciones">
+                        <p *ngIf="esCreador" (click)="navigateToEditarGrupo(grupo)">
+                                {{'editar-grupo' | translate}}
+                        </p>
+
+                        <p (click)="salirDelGrupo()">
+                                {{'salir-grupo' | translate}}
+                        </p>
+
+                        <p *ngIf="esCreador" (click)="eliminarGrupo()" class="borrar">
+                                {{'eliminar-grupo' | translate}}
+                        </p>
+
+                        <div class="botones">
+                                <button id="open-modal" (click)="showProfileModal()">
+                                        {{'reportar-chat' | translate}}
+                                </button>
+                        </div>
+                </div>
+        </div>
+</ion-content>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="66" height="66" viewBox="0 0 66 66">
+  <defs>
+    <filter id="Trazado_18364" x="0" y="0" width="66" height="66" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="1" result="blur"/>
+      <feFlood flood-color="#007aea"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Grupo_9204" data-name="Grupo 9204" transform="translate(-282.78 -719)">
+    <g id="Grupo_9192" data-name="Grupo 9192" transform="translate(-42.22 -17)">
+      <g transform="matrix(1, 0, 0, 1, 325, 736)" filter="url(#Trazado_18364)">
+        <path id="Trazado_18364-2" data-name="Trazado 18364" d="M30,0A30,30,0,1,1,0,30,30,30,0,0,1,30,0Z" transform="translate(3 3)" fill="#007aea"/>
+      </g>
+    </g>
+    <g id="edit" transform="translate(297.102 733.321)">
+      <path id="Trazado_18380" data-name="Trazado 18380" d="M12.67,14H11.113A3.112,3.112,0,0,0,8,17.113V31.122a3.112,3.112,0,0,0,3.113,3.113H25.122a3.112,3.112,0,0,0,3.113-3.113V29.566" transform="translate(-1.774 -3.104)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      <path id="Trazado_18381" data-name="Trazado 18381" d="M35.722,11.58A3.269,3.269,0,0,0,31.1,6.957L18,20.009v4.67h4.67Z" transform="translate(-3.991 -1.33)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      <path id="Trazado_18382" data-name="Trazado 18382" d="M32,10l4.67,4.67" transform="translate(-7.095 -2.217)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+      <path id="Trazado_18383" data-name="Trazado 18383" d="M0,0H37.358V37.358H0Z" fill="none"/>
+    </g>
+  </g>
+</svg>

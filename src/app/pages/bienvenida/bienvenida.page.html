@@ -1,0 +1,36 @@
+<ion-content [scrollY]="false">
+  <div class="pantalla" [class.ios]="utilities?.getPlatform() === 'ios'">
+    <div class="fondo"></div>
+
+    <div class="arriba">
+      <img class="logo" src="assets/imgs/logo-blanco.png" alt="Blinder Chat">
+    </div>
+
+    <div class="abajo">
+      <p class="titulo">{{ 'bienvenida-texto' | translate }}</p>
+
+      <div class="ventajas">
+        <div class="ventaja">
+          <span class="icono"><ion-icon name="lock-closed"></ion-icon></span>
+          <span>{{ 'bv-1' | translate }}</span>
+        </div>
+        <div class="ventaja">
+          <span class="icono"><ion-icon name="flame"></ion-icon></span>
+          <span>{{ 'bv-2' | translate }}</span>
+        </div>
+        <div class="ventaja">
+          <span class="icono"><ion-icon name="eye-off"></ion-icon></span>
+          <span>{{ 'bv-3' | translate }}</span>
+        </div>
+      </div>
+
+      <div class="pasos">
+        <span></span><span class="actual"></span><span></span>
+      </div>
+
+      <button type="button" class="bc-boton empezar" (click)="redirect()">
+        {{ 'empecemos' | translate }}<ion-icon name="arrow-forward"></ion-icon>
+      </button>
+    </div>
+  </div>
+</ion-content>

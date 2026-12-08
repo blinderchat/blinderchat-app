@@ -1,0 +1,33 @@
+.chat-toolbar {
+  width: 100%;
+  min-height: 56px;
+  background: #0F0F0F;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.chat-buttons-start {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+}
+
+.chat-title {
+  width: 100%;
+  text-align: center;
+}
+
+p {
+  margin: 0;
+}
+
+.lastMessage {
+  font-size: 10px;
+}
+
+.chatName {
+  font-size: 16px;
+  font-weight: bold;
+}

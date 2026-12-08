@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="43" height="43.352" viewBox="0 0 43 43.352">
+  <defs>
+    <filter id="Elipse_314" x="0" y="0" width="43" height="43.352" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="5.5" result="blur"/>
+      <feFlood flood-color="#e4e6a1" flood-opacity="0.596"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g transform="matrix(1, 0, 0, 1, 0, 0)" filter="url(#Elipse_314)">
+    <ellipse id="Elipse_314-2" data-name="Elipse 314" cx="5" cy="5.176" rx="5" ry="5.176" transform="translate(16.5 16.5)" fill="#ebf23e"/>
+  </g>
+</svg>

@@ -1,0 +1,34 @@
+<ion-content>
+	<div class="cabecera-app">
+		<div class="header-row">
+			<ion-icon class="volver" name="arrow-back-outline" routerLink="/chats"></ion-icon>
+			<p class="title">{{ 'solicitudes-chat' | translate }}</p>
+		</div>
+	</div>
+
+	<div class="main-wrap">
+
+		<div *ngFor="let solicitud of solicitudes" class="solicitud" tabindex="-1" #solicitudElements>
+			<p>{{ solicitud.usuario_envia }}<br>{{ 'tener-solicitud' | translate }}</p>
+			<ion-icon src="assets/icon/tick-small.svg" class="tick"
+				(click)="aceptarSolicitudChat()"></ion-icon>
+			<ion-icon src="assets/icon/cross-small.svg" class="cross"
+				(click)="rechazarSolicitudChat()"></ion-icon>
+
+			<!-- <ion-icon src="assets/icon/tick-small.svg" class="tick" routerLink="/detalle-chat"></ion-icon>
+			<ion-icon src="assets/icon/cross-small.svg" class="cross" routerLink="/chats"></ion-icon> -->
+		</div>
+
+
+		<!-- <div class="solicitud" tabindex="-1">
+
+			<p>Josh T.<br>{{'tener-solicitud' | translate}}</p>
+
+			<ion-icon src="assets/icon/tick-small.svg" class="tick"  routerLink="/detalle-chat"></ion-icon>
+
+			<ion-icon src="assets/icon/cross-small.svg" class="cross"  routerLink="/chats"></ion-icon>
+
+		</div> -->
+
+	</div>
+</ion-content>

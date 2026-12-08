@@ -1,0 +1,18 @@
+ion-content {
+  --background: #0F0F0F;
+}
+
+// Acción destructiva: en rojo
+.destruir {
+  border-color: rgba(255, 65, 65, 0.35);
+  background: rgba(255, 65, 65, 0.06);
+
+  .bc-fila > ion-icon,
+  .bc-fila-titulo {
+    color: #FF5A5A;
+  }
+
+  .bc-fila-sub {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,70 @@
+<ion-content>
+  <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+    <div class="header-row">
+      <ion-icon class="volver" name="arrow-back-outline" routerLink="/opciones"></ion-icon>
+      <p class="title">{{ 'editar-perfil' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="bc-contenido">
+    <form [formGroup]="form" (ngSubmit)="submitForm()">
+
+      <div class="bc-tarjeta">
+        <div class="bc-cabecera-tarjeta">
+          <div class="bc-icono"><ion-icon name="key"></ion-icon></div>
+          <div>
+            <p class="bc-titulo">{{ 'ep-titulo' | translate }}</p>
+            <p class="bc-texto">{{ 'ep-intro' | translate }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bc-campo">
+        <label>{{ 'usuario2' | translate }}</label>
+        <div class="bc-input">
+          <ion-icon name="person-outline"></ion-icon>
+          <input formControlName="nombre_usuario" type="text" autocomplete="username" autocapitalize="off">
+        </div>
+      </div>
+
+      <!-- Para cambiar los datos hay que confirmar la contraseña actual -->
+      <div class="bc-campo">
+        <label>{{ 'ep-actual' | translate }}</label>
+        <div class="bc-input">
+          <ion-icon name="key-outline"></ion-icon>
+          <input formControlName="password_actual" [type]="verPass0 ? 'text' : 'password'" autocomplete="current-password">
+          <button type="button" class="bc-ojo" (click)="verPass0 = !verPass0">
+            <ion-icon [name]="verPass0 ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="bc-campo">
+        <label>{{ 'ep-nueva' | translate }}</label>
+        <div class="bc-input">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input formControlName="password" [type]="verPass ? 'text' : 'password'" autocomplete="new-password">
+          <button type="button" class="bc-ojo" (click)="verPass = !verPass">
+            <ion-icon [name]="verPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="bc-campo">
+        <label>{{ 'repetir-contrasenia2' | translate }}</label>
+        <div class="bc-input">
+          <ion-icon name="lock-closed-outline"></ion-icon>
+          <input formControlName="confirm_password" [type]="verPass2 ? 'text' : 'password'" autocomplete="new-password">
+          <button type="button" class="bc-ojo" (click)="verPass2 = !verPass2">
+            <ion-icon [name]="verPass2 ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </button>
+        </div>
+        <p class="bc-error" *ngIf="form.errors?.['mismatch'] && form.get('confirm_password').value">{{ 'ep-no-coinciden' | translate }}</p>
+      </div>
+
+      <button type="submit" class="bc-boton" [disabled]="form.invalid || guardando">
+        <ion-icon name="checkmark"></ion-icon>{{ 'ep-guardar' | translate }}
+      </button>
+    </form>
+  </div>
+</ion-content>

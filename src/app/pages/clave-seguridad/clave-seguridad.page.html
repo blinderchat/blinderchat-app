@@ -1,0 +1,101 @@
+<ion-content>
+  <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+    <div class="header-row">
+      <ion-icon class="volver" name="arrow-back-outline" routerLink="/opciones"></ion-icon>
+      <p class="title">{{ 'clave-seguridad' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="contenido">
+
+    <p class="intro">{{ 'cs-intro' | translate }}</p>
+
+    <!-- ======================= PIN DE SEGURIDAD ======================= -->
+    <section class="tarjeta">
+      <div class="cabecera-tarjeta">
+        <div class="icono azul"><ion-icon name="lock-closed"></ion-icon></div>
+        <div class="textos">
+          <p class="titulo">{{ 'cs-pin-titulo' | translate }}</p>
+          <p class="descripcion">{{ 'cs-pin-desc' | translate }}</p>
+        </div>
+        <ion-toggle [checked]="pinActivo || editandoPin" (ionChange)="alternarPin($any($event).detail.checked)"></ion-toggle>
+      </div>
+
+      <div class="estado" *ngIf="pinActivo && !editandoPin">
+        <span class="pastilla activo"><ion-icon name="checkmark-circle"></ion-icon>{{ 'cs-activado' | translate }}</span>
+        <button type="button" class="enlace" (click)="abrirFormPin()">{{ 'cs-cambiar-pin' | translate }}</button>
+      </div>
+
+      <div class="formulario" *ngIf="editandoPin">
+        <label>{{ 'cs-nuevo-pin' | translate }}</label>
+        <div class="pin">
+          <span *ngFor="let i of casillas" [class.llena]="pin.length > i" [class.actual]="pin.length === i"></span>
+          <input type="password" inputmode="numeric" maxlength="6" autocomplete="off"
+                 [(ngModel)]="pin" (ngModelChange)="pin = soloNumeros($event)">
+        </div>
+
+        <label>{{ 'cs-repetir-pin' | translate }}</label>
+        <div class="pin">
+          <span *ngFor="let i of casillas" [class.llena]="pin2.length > i" [class.actual]="pin2.length === i"></span>
+          <input type="password" inputmode="numeric" maxlength="6" autocomplete="off"
+                 [(ngModel)]="pin2" (ngModelChange)="pin2 = soloNumeros($event)">
+        </div>
+
+        <p class="consejo"><ion-icon name="information-circle-outline"></ion-icon>{{ 'cs-consejo' | translate }}</p>
+
+        <div class="botones">
+          <button type="button" class="secundario" (click)="cancelarPin()">{{ 'cancelar' | translate }}</button>
+          <button type="button" class="primario" [disabled]="pin.length !== 6 || pin2.length !== 6 || guardando" (click)="guardarPin()">
+            {{ 'cs-guardar-pin' | translate }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= PIN DE PÁNICO ======================= -->
+    <section class="tarjeta" [class.bloqueada]="!pinActivo">
+      <div class="cabecera-tarjeta">
+        <div class="icono rojo"><ion-icon name="warning"></ion-icon></div>
+        <div class="textos">
+          <p class="titulo">{{ 'pin-panico' | translate }}</p>
+          <p class="descripcion">{{ 'pin-panico-aviso' | translate }}</p>
+        </div>
+        <ion-toggle class="peligro" [disabled]="!pinActivo" [checked]="panicoActivo || editandoPanico"
+                    (ionChange)="alternarPanico($any($event).detail.checked)"></ion-toggle>
+      </div>
+
+      <p class="requisito" *ngIf="!pinActivo">
+        <ion-icon name="lock-closed-outline"></ion-icon>{{ 'cs-panico-requiere' | translate }}
+      </p>
+
+      <div class="estado" *ngIf="pinActivo && panicoActivo && !editandoPanico">
+        <span class="pastilla peligro"><ion-icon name="checkmark-circle"></ion-icon>{{ 'cs-activado' | translate }}</span>
+        <button type="button" class="enlace" (click)="abrirFormPanico()">{{ 'cs-cambiar-pin' | translate }}</button>
+      </div>
+
+      <div class="formulario" *ngIf="editandoPanico">
+        <label>{{ 'cs-nuevo-pin' | translate }}</label>
+        <div class="pin">
+          <span *ngFor="let i of casillas" [class.llena]="panico.length > i" [class.actual]="panico.length === i"></span>
+          <input type="password" inputmode="numeric" maxlength="6" autocomplete="off"
+                 [(ngModel)]="panico" (ngModelChange)="panico = soloNumeros($event)">
+        </div>
+
+        <label>{{ 'cs-repetir-pin' | translate }}</label>
+        <div class="pin">
+          <span *ngFor="let i of casillas" [class.llena]="panico2.length > i" [class.actual]="panico2.length === i"></span>
+          <input type="password" inputmode="numeric" maxlength="6" autocomplete="off"
+                 [(ngModel)]="panico2" (ngModelChange)="panico2 = soloNumeros($event)">
+        </div>
+
+        <div class="botones">
+          <button type="button" class="secundario" (click)="cancelarPanico()">{{ 'cancelar' | translate }}</button>
+          <button type="button" class="primario peligro" [disabled]="panico.length !== 6 || panico2.length !== 6 || guardando" (click)="guardarPanico()">
+            {{ 'guardar-pin-panico' | translate }}
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</ion-content>

@@ -1,0 +1,46 @@
+<ion-content>
+	<div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+		<div class="header-row">
+			<ion-icon class="volver" name="arrow-back-outline" routerLink="/opciones"></ion-icon>
+			<p class="title">{{ 'contactos' | translate }}</p>
+			<ion-icon class="accion" name="person-add-outline" routerLink="/nuevo-contacto" [attr.aria-label]="'nuevo-contacto' | translate"></ion-icon>
+		</div>
+	</div>
+
+	<div class="bc-contenido">
+
+		<div class="bc-campo" *ngIf="contactos.length > 5">
+			<div class="bc-input">
+				<ion-icon name="search-outline"></ion-icon>
+				<input type="search" [(ngModel)]="busqueda" [placeholder]="'ct-buscar' | translate" autocomplete="off">
+			</div>
+		</div>
+
+		<p class="bc-seccion" *ngIf="contactos.length">
+			{{ (contactos.length === 1 ? 'ct-uno' : 'ct-varios') | translate: { n: contactos.length } }}
+		</p>
+
+		<div class="bc-lista" *ngIf="filtrados.length">
+			<div class="bc-fila" *ngFor="let contacto of filtrados">
+				<span class="bc-sello" (click)="navigateToContacto(contacto)"></span>
+				<div class="bc-fila-textos" (click)="navigateToContacto(contacto)">
+					<p class="bc-fila-titulo">{{ contacto.nombre }}</p>
+					<p class="bc-fila-sub" *ngIf="contacto.nombre_original && contacto.nombre_original !== contacto.nombre">{{ contacto.nombre_original }}</p>
+				</div>
+				<button type="button" class="bc-accion" (click)="confirmarEliminarContacto(contacto.id_usuario_editado)" [attr.aria-label]="'grupos-eliminar' | translate">
+					<ion-icon name="trash-outline"></ion-icon>
+				</button>
+			</div>
+		</div>
+
+		<p class="bc-ayuda" *ngIf="contactos.length && !filtrados.length">{{ 'grupos-sin-coincidencias' | translate: { busqueda: busqueda } }}</p>
+
+		<div class="bc-vacio" *ngIf="cargado && !contactos.length">
+			<ion-icon name="people-outline"></ion-icon>
+			<p>{{ 'ct-vacio' | translate }}</p>
+			<button type="button" class="bc-boton" routerLink="/nuevo-contacto">
+				<ion-icon name="person-add-outline"></ion-icon>{{ 'nuevo-contacto' | translate }}
+			</button>
+		</div>
+	</div>
+</ion-content>

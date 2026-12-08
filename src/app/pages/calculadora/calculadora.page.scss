@@ -1,0 +1,72 @@
+ion-content {
+  --background: #000;
+}
+
+.calculadora {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 0 4vw calc(4vw + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  font-family: 'DMSans-Regular', sans-serif;
+}
+
+.pantalla {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  min-height: 22vh;
+  padding: 0 2vw 2vh;
+
+  .valor {
+    color: white;
+    font-size: 17vw;
+    font-weight: 300;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+
+    &.pequeno { font-size: 11vw; }
+  }
+}
+
+.teclado {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3.2vw;
+}
+
+.tecla {
+  aspect-ratio: 1;
+  border: none;
+  border-radius: 50%;
+  background: #333;
+  color: white;
+  font-family: inherit;
+  font-size: 8vw;
+
+  &:active { filter: brightness(1.4); }
+
+  &.funcion { background: #a5a5a5; color: #000; font-size: 7vw; }
+  &.operador { background: #ff9f0a; font-size: 9vw; }
+  &.operador.activo { background: white; color: #ff9f0a; }
+
+  &.cero {
+    grid-column: span 2;
+    aspect-ratio: auto;
+    border-radius: 999px;
+    text-align: left;
+    padding-left: 8vw;
+  }
+}
+
+// En tablet no se hace enorme
+@media (min-width: 600px) {
+  .calculadora { max-width: 480px; margin: 0 auto; padding: 0 20px 24px; }
+  .pantalla .valor { font-size: 88px; &.pequeno { font-size: 58px; } }
+  .teclado { gap: 16px; }
+  .tecla { font-size: 40px; &.funcion { font-size: 34px; } &.operador { font-size: 44px; } &.cero { padding-left: 40px; } }
+}

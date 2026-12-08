@@ -1,0 +1,108 @@
+<div
+    class="chat-header"
+    [class.ios]="utilities?.getPlatform() === 'ios'">
+
+    <div class="header-row">
+
+        <ion-icon
+            class="volver"
+            name="arrow-back-outline"
+            [routerLink]="[esGrupo ? '/grupos' : '/chats']">
+        </ion-icon>
+
+        <!-- Grupo: nombre y miembros; al tocarlo se abren sus opciones -->
+        <div
+            *ngIf="esGrupo"
+            class="name-container grupo"
+            [class.ios]="utilities?.getPlatform() === 'ios'"
+            (click)="abrirOpcionesGrupo()">
+
+            <span class="name">{{ grupo?.nombre || ('grupos-grupo' | translate) }}</span>
+            <span class="miembros" *ngIf="miembrosGrupo.length">{{ nombresMiembros }}</span>
+
+        </div>
+
+        <div
+            *ngIf="!esGrupo"
+            class="name-container"
+            [class.ios]="utilities?.getPlatform() === 'ios'">
+
+            <span
+                class="name"
+                (click)="navigateToVerContacto(usuario)">
+
+                {{ usuario?.contacto
+                    || usuarioEnvia?.nombre
+                    || usuarioEnvia?.name
+                    || usuario?.nombre
+                    || usuario?.name
+                    || 'Chat' }}
+
+            </span>
+
+            <ion-icon
+                *ngIf="usuario?.es_staff"
+                class="staff"
+                name="shield-checkmark"
+                aria-label="Staff">
+            </ion-icon>
+
+        </div>
+
+        <ion-icon
+            class="puntos"
+            name="ellipsis-vertical"
+            aria-label="Opciones del chat"
+            (click)="esGrupo ? abrirOpcionesGrupo() : navigateToOpcionesChat(usuario)">
+        </ion-icon>
+
+    </div>
+</div>
+
+
+<ion-content
+    #content
+    [scrollY]="false"
+    [forceOverscroll]="false"
+    class="chat-content">
+
+    <div
+        class="chat-wrapper"
+        id="chat-wrapper"
+        [class.ios]="utilities?.getPlatform() === 'ios'">
+
+        <app-chat-item
+            *ngFor="let message of messages; trackBy: trackMensaje"
+            (mantener)="opcionesMensaje(message)"
+            [notaVoz]="message?.notaVoz"
+            [imagenCifrada]="message?.imagenCifrada"
+            [videoCifrado]="message?.videoCifrado"
+            [remitente]="remitente(message)"
+            [mensajeId]="message?.id"
+            [icon]="esMensajeRecibido(message) ? (message?.avatar || 'recibido') : null"
+            [text]="message?.texto"
+            [image]="message?.imagen"
+            [date]="message?.created_at"
+            [visto]="message?.visto"
+            [entregado]="message?.entregado"
+            [enviando]="message?.temporal ? message?.enviando : null"
+            [audio]="message?.full_url_audio">
+        </app-chat-item>
+
+    </div>
+
+</ion-content>
+
+
+
+
+<app-chat-footer
+    [placeholder]="'escribe-mensaje' | translate"
+    (sendText)="sendMessage($event)"
+    [permitirNotaVoz]="true"
+    [enviandoNotaVoz]="enviandoNotaVoz || enviandoVideo"
+    (enviarVideo)="enviarVideo($event)"
+    (enviarNotaVoz)="enviarNotaVoz($event)">
+</app-chat-footer>
+
+

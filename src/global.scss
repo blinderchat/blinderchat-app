@@ -1,0 +1,1040 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ */
+
+@import "~@ionic/angular/css/core.css";
+@import "~@ionic/angular/css/normalize.css";
+@import "~@ionic/angular/css/structure.css";
+@import "~@ionic/angular/css/typography.css";
+@import "~@ionic/angular/css/display.css";
+
+@import "~@ionic/angular/css/padding.css";
+@import "~@ionic/angular/css/float-elements.css";
+@import "~@ionic/angular/css/text-alignment.css";
+@import "~@ionic/angular/css/text-transformation.css";
+@import "~@ionic/angular/css/flex-utils.css";
+
+html,
+body,
+ion-app,
+ion-page {
+    background: #0F0F0F;
+    --background: #0F0F0F;
+
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+ion-button {
+    text-transform: none;
+}
+
+ion-modal {
+    --max-height: 60%;
+
+    &::part(content) {
+        border-radius: 18px 18px 0 0 !important;
+        position: absolute !important;
+        bottom: 0 !important;
+    }
+}
+
+ion-page {
+    position: relative;
+    overflow: hidden;
+}
+// Acceso a Grupos en la cabecera, con un punto si hay mensajes nuevos.
+.acceso-grupos {
+	position: relative;
+	display: inline-flex;
+	margin-right: 18px;
+	cursor: pointer;
+
+	ion-icon {
+		font-size: 30px;
+		color: white;
+		margin-right: 0 !important;
+	}
+
+	.aviso-grupos {
+		position: absolute;
+		top: 0;
+		right: -2px;
+		width: 10px;
+		height: 10px;
+		border: 2px solid #007AEA;
+		border-radius: 50%;
+		background-color: #FF3B30;
+	}
+}
+
+// Cabecera común: flecha de volver a la izquierda, mismo tamaño en todas las pantallas.
+.cabecera-app {
+	// Fija arriba: al deslizar la lista, la cabecera no se va hacia arriba.
+	position: sticky;
+	top: 0;
+	z-index: 20;
+	width: 100%;
+	height: 13vh;
+	min-height: 96px;
+	background-color: #007AEA;
+
+	&.ios {
+		height: 140px;
+	}
+
+	.header-row {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 10px;
+		display: flex;
+		align-items: center;
+		height: 44px;
+	}
+
+	.volver {
+		flex-shrink: 0;
+		margin: 0 16px 0 14px;
+		padding: 6px;
+		color: white;
+		font-size: 28px;
+		cursor: pointer;
+	}
+
+	.title {
+		flex: 1;
+		min-width: 0;
+		margin: 0;
+		overflow: hidden;
+		color: white;
+		font-family: 'DMSans-Regular';
+		font-size: 26px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.accion {
+		flex-shrink: 0;
+		margin-right: 18px;
+		color: white;
+		font-size: 30px;
+		cursor: pointer;
+	}
+}
+
+// Los estilos antiguos de cada pantalla (.volver con position absolute, .title con
+// márgenes, etc.) pesan más que los de arriba: aquí se neutralizan para que la
+// cabecera sea idéntica en todas las pantallas.
+.cabecera-app .header-row {
+	> .volver,
+	> .title,
+	> .accion {
+		position: static;
+		top: auto;
+		left: auto;
+		right: auto;
+		transform: none;
+		z-index: auto;
+		font-family: 'DMSans-Regular';
+		line-height: 1.2;
+	}
+
+	> .volver {
+		margin: 0 16px 0 14px;
+		padding: 6px;
+		color: white;
+		font-size: 28px;
+	}
+
+	> .title {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+		color: white;
+		font-size: 26px;
+		text-align: left;
+	}
+
+	> .accion {
+		margin: 0 18px 0 8px;
+		padding: 0;
+		color: white;
+		font-size: 30px;
+	}
+
+	// Opciones del chat (tres puntos verticales), igual que en la conversación.
+	> .accion.opciones-chat {
+		margin: 0 8px 0 8px;
+		padding: 10px;
+		font-size: 24px;
+		border-radius: 50%;
+		transition: background-color 0.15s ease;
+
+		&:active {
+			background-color: rgba(255, 255, 255, 0.18);
+		}
+	}
+}
+
+// Vídeo cifrado dentro de una burbuja de chat (global: el componente ya llena su presupuesto de estilos).
+app-chat-item .video-cifrado {
+	position: relative;
+	width: 62vw;
+	max-width: 270px;
+	// Recuadro bajo (un vídeo vertical ocupaba media pantalla); al tocar se ve entero.
+	max-height: 320px;
+	border-radius: 10px;
+	overflow: hidden;
+	background-color: #1c1c1c;
+
+	video,
+	.miniatura,
+	.miniatura img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.miniatura {
+		position: relative;
+		padding: 0;
+		border: none;
+		background: #1c1c1c;
+	}
+
+	.boton {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 54px;
+		height: 54px;
+		border-radius: 50%;
+		transform: translate(-50%, -50%);
+		background: rgba(0, 0, 0, .55);
+		color: white;
+		font-size: 26px;
+
+		ion-spinner {
+			color: white;
+		}
+	}
+
+	.info {
+		position: absolute;
+		right: 8px;
+		bottom: 8px;
+		padding: 2px 8px;
+		border-radius: 10px;
+		background: rgba(0, 0, 0, .6);
+		color: white;
+		font-size: 11px;
+	}
+}
+
+
+// Punto rojo: el equipo de soporte ha respondido y aún no lo has leído
+.acceso-opciones {
+    position: relative;
+    display: inline-flex;
+    cursor: pointer;
+
+    // Rueda de ajustes blanca, como el icono de grupos de al lado.
+    > ion-icon {
+        color: white;
+    }
+
+    // Pegado a la esquina de la rueda (el icono tiene 20px de margen a la derecha)
+    .aviso-soporte {
+        position: absolute;
+        top: -7px;
+        right: 9px;
+        min-width: 19px;
+        height: 19px;
+        padding: 0 5px;
+        box-sizing: border-box;
+        border-radius: 10px;
+        border: 2px solid #007AEA;
+        background-color: #FF3B30;
+        color: white;
+        font-family: 'DMSans-Regular';
+        font-size: 11px;
+        font-weight: 600;
+        line-height: 15px;
+        text-align: center;
+    }
+}
+
+
+/* =========================================================
+   Diseño común de las pantallas de ajustes (bc-*)
+   ========================================================= */
+.bc-contenido {
+	width: 90%;
+	max-width: 520px;
+	margin: 22px auto 40px;
+	font-family: 'DMSans-Regular';
+	color: white;
+}
+
+.bc-intro {
+	margin: 0 0 18px;
+	color: #a9a9a9;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+.bc-seccion {
+	margin: 22px 4px 10px;
+	color: #8a8a8a;
+	font-size: 12px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.bc-tarjeta {
+	margin-bottom: 16px;
+	padding: 16px;
+	border-radius: 16px;
+	background: #1a1a1a;
+	border: 1px solid #262626;
+}
+
+.bc-cabecera-tarjeta {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+
+	.bc-titulo { margin: 0 0 3px; font-size: 17px; color: white; }
+	.bc-texto { margin: 0; font-size: 13px; line-height: 1.4; color: #9a9a9a; }
+}
+
+.bc-icono {
+	flex: 0 0 44px;
+	height: 44px;
+	border-radius: 12px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 22px;
+	background: rgba(0, 122, 234, 0.16);
+	color: #4FA8FF;
+
+	&.naranja { background: rgba(255, 149, 0, 0.15); color: #FFA733; }
+	&.rojo { background: rgba(255, 65, 65, 0.14); color: #FF5A5A; }
+}
+
+// Campo con etiqueta, icono y (opcional) botón a la derecha
+.bc-campo {
+	margin-bottom: 14px;
+
+	label { display: block; margin: 0 0 8px 2px; color: #cfcfcf; font-size: 13px; }
+}
+
+.bc-input {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 50px;
+	padding: 0 14px;
+	border-radius: 12px;
+	background: #111;
+	border: 1px solid #333;
+
+	&:focus-within { border-color: #007AEA; }
+
+	> ion-icon { flex-shrink: 0; font-size: 20px; color: #7a7a7a; }
+
+	input, textarea {
+		flex: 1;
+		min-width: 0;
+		padding: 14px 0;
+		border: none;
+		outline: none;
+		background: transparent;
+		color: white;
+		font-family: 'DMSans-Regular';
+		font-size: 16px;
+	}
+
+	textarea { resize: none; min-height: 70px; }
+
+	.bc-ojo { background: none; border: none; padding: 4px; color: #9a9a9a; font-size: 20px; display: flex; }
+}
+
+.bc-ayuda { margin: 6px 2px 0; font-size: 12px; color: #8a8a8a; }
+.bc-error { margin: 6px 2px 0; font-size: 12px; color: #FF6B6B; }
+
+.bc-boton {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	width: 100%;
+	height: 50px;
+	margin-top: 8px;
+	border: none;
+	border-radius: 12px;
+	background: #007AEA;
+	color: white;
+	font-family: 'DMSans-Regular';
+	font-size: 16px;
+
+	ion-icon { font-size: 20px; }
+	&:disabled { opacity: 0.4; }
+	&.secundario { background: #2a2a2a; }
+	&.peligro { background: transparent; border: 1px solid rgba(255, 65, 65, 0.5); color: #FF6B6B; }
+}
+
+.bc-avatar {
+	flex: 0 0 auto;
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: linear-gradient(135deg, #007AEA, #3A9BFF);
+	color: white;
+	font-size: 18px;
+
+	&.grande { width: 88px; height: 88px; font-size: 38px; }
+}
+
+// Filas de lista (contactos, resultados, datos del perfil)
+.bc-lista {
+	border-radius: 16px;
+	background: #1a1a1a;
+	border: 1px solid #262626;
+	overflow: hidden;
+}
+
+.bc-fila {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 12px 14px;
+	border: none;
+	border-bottom: 1px solid #262626;
+	background: transparent;
+	color: white;
+	font-family: 'DMSans-Regular';
+	text-align: left;
+
+	&:last-child { border-bottom: none; }
+
+	.bc-fila-textos { flex: 1; min-width: 0; }
+	.bc-fila-titulo { margin: 0; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.bc-fila-sub { margin: 2px 0 0; font-size: 13px; color: #8a8a8a; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.bc-fila-valor { color: #9a9a9a; font-size: 15px; }
+	> ion-icon { flex-shrink: 0; font-size: 20px; color: #6a6a6a; }
+	.bc-accion { flex-shrink: 0; background: none; border: none; padding: 6px; display: flex; font-size: 20px; color: #FF5A5A; }
+	&.activa { background: rgba(0, 122, 234, 0.1); }
+	&.activa > ion-icon { color: #4FA8FF; }
+}
+
+.bc-vacio {
+	padding: 40px 20px;
+	text-align: center;
+	color: #8a8a8a;
+
+	ion-icon { font-size: 44px; color: #444; }
+	p { margin: 10px 0 0; font-size: 14px; line-height: 1.5; }
+}
+
+// Ficha de persona (perfil, ver contacto)
+.bc-ficha {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin: 8px 0 24px;
+	text-align: center;
+
+	.bc-ficha-nombre { margin: 14px 0 2px; font-size: 24px; color: white; }
+	.bc-ficha-sub { margin: 0; font-size: 14px; color: #8a8a8a; }
+}
+
+.bc-etiqueta {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	padding: 3px 10px;
+	border-radius: 20px;
+	background: rgba(0, 122, 234, 0.16);
+	color: #4FA8FF;
+	font-size: 12px;
+}
+
+// Sello azul con el check verde (el mismo de la lista de chats)
+.bc-sello {
+	position: relative;
+	flex: 0 0 34px;
+	width: 34px;
+	height: 34px;
+	background-color: #007AEA;
+	clip-path: polygon(50% 0%, 57% 8%, 65% 3%, 70% 12%, 80% 7%, 80% 18%, 92% 15%, 88% 27%, 100% 32%, 92% 40%, 98% 50%, 92% 60%, 100% 68%, 88% 73%, 92% 85%, 80% 82%, 80% 93%, 70% 88%, 65% 97%, 57% 92%, 50% 100%, 43% 92%, 35% 97%, 30% 88%, 20% 93%, 20% 82%, 8% 85%, 12% 73%, 0% 68%, 8% 60%, 2% 50%, 8% 40%, 0% 32%, 12% 27%, 8% 15%, 20% 18%, 20% 7%, 30% 12%, 35% 3%, 43% 8%);
+
+	&::after {
+		content: "";
+		position: absolute;
+		top: 10px;
+		left: 11px;
+		width: 11px;
+		height: 6px;
+		border-left: 4px solid #20E060;
+		border-bottom: 4px solid #20E060;
+		transform: rotate(-45deg);
+	}
+}
+
+// Sello grande (perfil)
+.bc-sello.grande {
+	flex-basis: 88px;
+	width: 88px;
+	height: 88px;
+
+	&::after {
+		top: 27px;
+		left: 28px;
+		width: 30px;
+		height: 15px;
+		border-left-width: 9px;
+		border-bottom-width: 9px;
+	}
+}
+
+// Aviso de "Destruir conversación": botón en rojo
+.alerta-destruir .alert-button-role-destructive {
+	color: #FF3B30 !important;
+	font-weight: 600;
+}
+
+
+// Las 3 palabras secretas de recuperación
+.bc-palabras {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	margin: 6px 0 18px;
+}
+
+.bc-palabra {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 16px;
+	border-radius: 14px;
+	background: #1a1a1a;
+	border: 1px solid #2f2f2f;
+	color: white;
+	font-family: 'DMSans-Regular';
+	font-size: 22px;
+	letter-spacing: 0.04em;
+	user-select: text;
+
+	.num {
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: #007AEA;
+		color: white;
+		font-size: 14px;
+		letter-spacing: 0;
+	}
+}
+
+.bc-alerta-roja {
+	display: flex;
+	gap: 10px;
+	margin-bottom: 16px;
+	padding: 14px;
+	border-radius: 14px;
+	background: rgba(255, 59, 48, 0.12);
+	border: 1px solid rgba(255, 59, 48, 0.4);
+	color: #ffb3ae;
+	font-family: 'DMSans-Regular';
+	font-size: 13px;
+	line-height: 1.45;
+
+	> ion-icon { flex-shrink: 0; font-size: 22px; color: #FF453A; }
+	p { margin: 0; }
+	.fuerte { margin-bottom: 6px; color: #FF6B60; font-size: 15px; font-weight: 600; }
+}
+
+.bc-check {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 4px 2px 14px;
+	color: #e0e0e0;
+	font-family: 'DMSans-Regular';
+	font-size: 14px;
+
+	input { width: 20px; height: 20px; accent-color: #007AEA; }
+}
+
+// Aviso de cuenta bloqueada (login)
+.bc-baneo {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(0, 0, 0, 0.75);
+	backdrop-filter: blur(4px);
+	animation: bc-baneo-entra 0.2s ease-out;
+}
+
+.bc-baneo-caja {
+	width: 100%;
+	max-width: 360px;
+	padding: 28px 22px 22px;
+	box-sizing: border-box;
+	border-radius: 20px;
+	border: 1.5px solid #FF3B30;
+	background: linear-gradient(180deg, #2A0E0D 0%, #170808 100%);
+	box-shadow: 0 0 40px rgba(255, 59, 48, 0.35);
+	text-align: center;
+	font-family: 'DMSans-Regular';
+	color: #FFD6D3;
+
+	h2 {
+		margin: 14px 0 12px;
+		color: #FF3B30;
+		font-size: 22px;
+		font-weight: 700;
+		letter-spacing: 0.5px;
+		text-transform: uppercase;
+	}
+
+	p {
+		margin: 0 0 6px;
+		font-size: 15px;
+		line-height: 1.4;
+	}
+}
+
+.bc-baneo-icono {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	background: rgba(255, 59, 48, 0.15);
+	border: 2px solid #FF3B30;
+
+	ion-icon {
+		font-size: 42px;
+		color: #FF3B30;
+	}
+}
+
+.bc-baneo-caja .bc-baneo-fecha {
+	margin: 4px 0 12px;
+	color: white;
+	font-size: 18px;
+	font-weight: 700;
+}
+
+.bc-baneo-caja .bc-baneo-nota {
+	margin: 12px 0 18px;
+	color: #b08a87;
+	font-size: 13px;
+}
+
+.bc-baneo-boton {
+	width: 100%;
+	height: 48px;
+	border: 0;
+	border-radius: 12px;
+	background: #FF3B30;
+	color: white;
+	font-family: 'DMSans-Regular';
+	font-size: 16px;
+	font-weight: 700;
+}
+
+@keyframes bc-baneo-entra {
+	from { opacity: 0; transform: scale(0.96); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+
+// ---------------------------------------------------------------------------
+// Avisos modernos (oscuros) en toda la app: alertas, menús y toasts.
+// ---------------------------------------------------------------------------
+ion-alert {
+	--background: #1A1A1A;
+	--backdrop-opacity: 0.7;
+	--max-width: 340px;
+
+	.alert-wrapper {
+		border-radius: 20px !important;
+		border: 1px solid #2E2E2E;
+		box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6) !important;
+		font-family: 'DMSans-Regular';
+	}
+
+	.alert-head {
+		padding: 22px 22px 8px !important;
+		text-align: center;
+	}
+
+	.alert-title {
+		color: #FFFFFF !important;
+		font-size: 19px !important;
+		font-weight: 700 !important;
+	}
+
+	.alert-sub-title {
+		color: #B5B5B5 !important;
+	}
+
+	.alert-message {
+		color: #C8C8C8 !important;
+		font-size: 15px !important;
+		line-height: 1.45;
+		text-align: center;
+		padding: 0 22px 18px !important;
+	}
+
+	.alert-input {
+		color: #FFFFFF !important;
+		background: #262626 !important;
+		border: 1px solid #333 !important;
+		border-radius: 12px !important;
+		padding: 12px 14px !important;
+		margin-top: 8px !important;
+	}
+
+	.alert-input::placeholder {
+		color: #7A7A7A;
+	}
+
+	.alert-radio-label,
+	.alert-checkbox-label {
+		color: #E6E6E6 !important;
+	}
+
+	.alert-radio-icon,
+	.alert-checkbox-icon {
+		border-color: #CBEA00 !important;
+	}
+
+	.alert-radio-inner {
+		background-color: #CBEA00 !important;
+	}
+
+	[aria-checked=true] .alert-checkbox-icon {
+		background-color: #CBEA00 !important;
+		border-color: #CBEA00 !important;
+	}
+
+	.alert-button-group {
+		padding: 6px 14px 16px !important;
+		gap: 10px;
+		justify-content: center !important;
+		flex-wrap: wrap !important;
+	}
+
+	.alert-button {
+		flex: 1 1 40%;
+		min-height: 46px;
+		margin: 0 !important;
+		border-radius: 14px !important;
+		background: #2A2A2A !important;
+		color: #FFFFFF !important;
+		font-weight: 600 !important;
+		text-transform: none !important;
+		letter-spacing: 0 !important;
+	}
+
+	.alert-button .alert-button-inner {
+		justify-content: center !important;
+	}
+
+	// El botón principal (el último) en el verde de la app
+	.alert-button:last-child:not(.alert-button-role-cancel):not(.alert-button-role-destructive) {
+		background: #CBEA00 !important;
+		color: #0F0F0F !important;
+	}
+
+	.alert-button-role-destructive {
+		background: rgba(255, 59, 48, 0.15) !important;
+		color: #FF5A50 !important;
+		border: 1px solid rgba(255, 59, 48, 0.5);
+	}
+}
+
+ion-action-sheet {
+	--background: #1A1A1A;
+	--backdrop-opacity: 0.6;
+	--button-color: #FFFFFF;
+	--button-background-selected: #262626;
+	--color: #FFFFFF;
+
+	.action-sheet-wrapper {
+		padding: 0 10px 10px;
+		box-sizing: border-box;
+	}
+
+	.action-sheet-group {
+		border-radius: 20px !important;
+		border: 1px solid #2E2E2E;
+		margin-bottom: 8px !important;
+		overflow: hidden;
+		font-family: 'DMSans-Regular';
+	}
+
+	.action-sheet-title {
+		color: #FFFFFF !important;
+		font-size: 17px !important;
+		font-weight: 700 !important;
+		text-align: center;
+		padding-top: 20px !important;
+	}
+
+	.action-sheet-sub-title {
+		color: #A8A8A8 !important;
+		font-size: 13px !important;
+		font-weight: 400 !important;
+		line-height: 1.4;
+		padding-top: 6px !important;
+	}
+
+	.action-sheet-button {
+		color: #FFFFFF !important;
+		font-size: 16px !important;
+		min-height: 54px;
+	}
+
+	.action-sheet-button + .action-sheet-button {
+		border-top: 1px solid #262626;
+	}
+
+	.action-sheet-icon {
+		color: #CBEA00 !important;
+		margin-inline-end: 14px !important;
+	}
+
+	.action-sheet-destructive,
+	.action-sheet-destructive .action-sheet-icon {
+		color: #FF5A50 !important;
+	}
+
+	.action-sheet-cancel {
+		color: #B5B5B5 !important;
+		font-weight: 600 !important;
+		justify-content: center;
+	}
+}
+
+ion-toast {
+	--background: #1F1F1F;
+	--color: #FFFFFF;
+	--border-radius: 16px;
+	--box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+	--button-color: #CBEA00;
+	--start: 16px;
+	--end: 16px;
+
+	&::part(container) {
+		border: 1px solid #2E2E2E;
+		border-left: 4px solid #CBEA00;
+		border-radius: 16px;
+		font-family: 'DMSans-Regular';
+	}
+
+	&::part(message) {
+		font-size: 15px;
+	}
+
+	&::part(button) {
+		font-weight: 700;
+	}
+}
+
+// Código de seguridad: número grande y legible para compararlo
+.alerta-codigo-seguridad {
+	--max-width: 360px;
+
+	.alert-sub-title {
+		margin-top: 6px !important;
+		font-weight: 700 !important;
+		color: #B5B5B5 !important;
+	}
+
+	&.verificado .alert-sub-title { color: #CBEA00 !important; }
+	&.cambiado .alert-sub-title { color: #FF5A50 !important; }
+
+	.cs-codigo {
+		margin: 4px 0 14px;
+		padding: 14px 8px;
+		border-radius: 14px;
+		background: #111214;
+		border: 1px solid #2A2A2E;
+		font-family: 'Courier New', monospace;
+		font-size: 19px;
+		font-weight: 700;
+		letter-spacing: .04em;
+		line-height: 1.7;
+		color: #FFFFFF;
+		text-align: center;
+	}
+
+	.cs-explica {
+		margin: 0;
+		font-size: 13px;
+		line-height: 1.45;
+		color: #A8A8A8;
+	}
+}
+
+ion-loading {
+	--background: #1A1A1A;
+	--spinner-color: #CBEA00;
+
+	.loading-wrapper {
+		color: #FFFFFF !important;
+		border-radius: 18px !important;
+		border: 1px solid #2E2E2E;
+	}
+}
+
+// Ionic fija el fondo blanco con una clase propia (más fuerte que "ion-action-sheet"):
+// se fuerza aquí el fondo oscuro directamente sobre cada pieza.
+ion-action-sheet .action-sheet-group,
+ion-action-sheet .action-sheet-group-cancel {
+	background: #1C1C1E !important;
+	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+ion-action-sheet .action-sheet-title {
+	background: transparent !important;
+	padding: 20px 22px 4px !important;
+}
+
+ion-action-sheet .action-sheet-sub-title {
+	text-align: center;
+	padding: 4px 0 6px !important;
+}
+
+ion-action-sheet .action-sheet-button {
+	background: transparent !important;
+	padding-left: 22px !important;
+	padding-right: 22px !important;
+}
+
+ion-action-sheet .action-sheet-title + .action-sheet-button,
+ion-action-sheet .action-sheet-title ~ .action-sheet-button:first-of-type {
+	border-top: 1px solid #2A2A2E;
+}
+
+ion-action-sheet .action-sheet-button + .action-sheet-button {
+	border-top: 1px solid #2A2A2E !important;
+}
+
+ion-action-sheet .action-sheet-cancel .action-sheet-button-inner,
+ion-action-sheet .action-sheet-cancel {
+	justify-content: center !important;
+	text-align: center;
+}
+
+ion-action-sheet .action-sheet-cancel {
+	color: #FFFFFF !important;
+	font-weight: 700 !important;
+}
+
+ion-alert .alert-wrapper {
+	background: #1C1C1E !important;
+}
+
+ion-loading .loading-wrapper {
+	background: #1C1C1E !important;
+}
+
+ion-toast::part(container) {
+	background: #1F1F1F;
+	color: #FFFFFF;
+}
+
+ion-action-sheet .action-sheet-title {
+	text-align: center !important;
+}
+
+/* Aviso de mensaje nuevo dentro de la app (otro chat) */
+ion-toast.aviso-mensaje {
+  --background: #1f1f22;
+  --color: #fff;
+  --border-radius: 16px;
+  --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --button-color: #1a8fe0;
+  --start: 12px;
+  --end: 12px;
+  font-weight: 600;
+}
+ion-toast.aviso-mensaje::part(icon) {
+  color: #1a8fe0;
+  font-size: 22px;
+}
+ion-toast.aviso-mensaje::part(container) {
+  border: 1px solid #2f2f33;
+  border-radius: 16px;
+}
+ion-toast.toast-visor {
+  --background: rgba(30, 30, 32, 0.95);
+  --color: #fff;
+  --border-radius: 999px;
+  --width: auto;
+  text-align: center;
+}
+
+
+/* iPhone: todas las cabeceras azules con la misma altura (incluye la zona
+   de la hora y la batería). */
+.plataforma-ios .cabecera-app {
+	height: 140px;
+	min-height: 0;
+}
+
+
+/* Hojas de reportar usuario y grupo: del alto de su contenido, pegadas abajo */
+ion-modal.modal-reporte {
+	--height: auto;
+	--max-height: 92%;
+	--background: #141414;
+	--backdrop-opacity: 0.6;
+	align-items: flex-end;
+
+	&::part(content) {
+		border-radius: 24px 24px 0 0 !important;
+	}
+
+	.ion-page {
+		position: relative;
+		display: block;
+		contain: content;
+	}
+}
+
+// Casilla de aceptación de los Términos de uso (login y registro)
+.bc-check.terminos {
+	align-items: flex-start;
+	line-height: 1.4;
+
+	input { flex: 0 0 auto; margin-top: 1px; }
+	a { color: #4FA8FF; text-decoration: underline; }
+}

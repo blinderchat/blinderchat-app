@@ -1,0 +1,315 @@
+@font-face {
+    font-family: inter;
+    src: url(/assets/fonts/Inter-Regular.ttf);
+}
+
+@font-face {
+    font-family: interLight;
+    src: url(/assets/fonts/Inter-Light.ttf);
+}
+
+@font-face {
+    font-family: sans;
+    src: url(/assets/fonts/DMSans-Regular.ttf);
+}
+
+
+ion-content {
+    --background: #0F0F0F;
+
+    // Insignia del equipo, como en los chats con infosupport
+    .cabecera-app .staff {
+        flex-shrink: 0;
+        margin-right: 20px;
+        color: white;
+        font-size: 24px;
+    }
+
+    /* .header {
+		width: 100%;
+		height: 13vh;
+		background-color: #007AEA;
+        position: relative;
+		position: relative;
+
+		.volver {
+			font-family: 'DMSans-Regular';
+			font-size: 12px;
+			color: #E4E4E4;
+			margin: 0;
+			padding: 25px 25px;
+		}
+
+		ion-row {
+			position: absolute;
+			width: 100%;
+			bottom: 10px;
+
+			ion-col {
+				display: flex;
+				align-items: center;
+
+				.title {
+					font-family: 'DMSans-Regular';
+					font-size: 26px;
+					color: white;
+					margin: 0;
+					margin-left: 20px;
+				}
+
+				.circle {
+					width: 10px;
+					height: 10px;
+					border-radius: 50px;
+					background-color: #EBF23E;
+					box-shadow: 0px 0px 11px #E4E6A198;
+					margin-left: 10px;
+					margin-top: -30px;
+				}
+
+				ion-icon {
+					font-size: 30px;
+					margin-right: 20px;
+				}
+			}
+		}
+	} */
+
+    .chat-wrapper {
+        width: 90%;
+        height: 78vh;
+        margin: 1vh auto;
+        overflow: scroll;
+
+        &.ios{
+            height: 74vh;;
+        }
+
+        .msg-in {
+            width: 100%;
+            margin-bottom: 20px;
+
+            p {
+                color: white;
+                margin: 0;
+                padding: 0 10px;
+                text-align: start;
+            }
+
+            .time {
+                padding: 10px 20px;
+                font-family: 'DMSans-Regular';
+                font-size: 12px;
+            }
+
+            .msg {
+                font-family: 'DMSans-Medium';
+                font-size: 15px;
+                border-left: 1px solid #007AEA;
+            }
+        }
+
+        .msg-out {
+            width: 100%;
+            margin-bottom: 20px;
+
+            p {
+                color: white;
+                margin: 0;
+                padding: 0 10px;
+                text-align: end;
+            }
+
+            .time {
+                padding: 10px 20px;
+                font-family: 'DMSans-Regular';
+                font-size: 12px;
+            }
+
+            .msg {
+                font-family: 'DMSans-Medium';
+                font-size: 15px;
+                border-right: 1px solid #CBEA00;
+            }
+        }
+    }
+
+    .send {
+        width: 90%;
+        height: 5vh;
+        margin: auto;
+
+        ion-row {
+
+            ion-col {
+                display: flex;
+                align-items: center;
+
+                input {
+                    width: 100%;
+                    height: 35px;
+                    background-color: #202020;
+                    border-radius: 6px;
+                    font-family: 'DMSans-Regular';
+                    font-size: 15px;
+                    color: white;
+                    border: none;
+                    padding: 5px 10px;
+                }
+
+                input:focus {
+                    outline: none;
+                }
+
+                ion-icon {
+                    font-size: 35px;
+                }
+            }
+        }
+    }
+
+
+}
+
+/* ion-content {
+    --background: #0F0F0F;
+    --ion-content-scroll-y: true;
+}
+
+
+
+.header {
+    background-color: #007AEA;
+        position: relative;
+    height: 110px;
+    display: flex;
+}
+
+.name {
+    font-family: inter;
+    color: white;
+    font-size: 23px;
+    padding-top: 60px;
+    margin-top: 0px;
+    margin-left: 20px;
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.puntos {
+    transform: scale(0.5);
+    margin-top: 42px;
+    position: absolute;
+    right: 0;
+    margin-right: 10px;
+}
+
+
+.elipse {
+    transform: scale(0.25);
+    margin-top: 10px;
+    margin-left: -30px;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+.volver {
+    font-family: inter;
+    margin-left: 20px;
+    margin-top: 18px;
+    color: white;
+    font-size: 11px;
+    position: absolute;
+}
+
+.name-container {
+    display: flex;
+}
+
+.hour-left {
+    color: white;
+    font-family: inter;
+    font-size: 12px;
+    margin-left: 30px;
+    font-family: sans;
+}
+
+.hour-right {
+    color: white;
+    font-family: inter;
+    font-size: 12px;
+    float: right;
+    font-family: sans;
+    margin-right: 30px;
+}
+
+.message-left {
+    color: white;
+    font-family: inter;
+    margin-left: 10px;
+}
+
+.item-left {
+    border: 1px solid #007AEA;
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+    margin-left: 20px;
+    margin-top: -5px;
+}
+
+.mensajes {
+    margin-top: 45px;
+}
+
+.container-message-right {
+    float: right;
+    width: 100%;
+    text-align: right;
+}
+
+.item-right {
+    border: 1px solid #CBEA00;
+    border-top: none;
+    border-left: none;
+    border-bottom: none;
+    margin-top: 30px;
+    margin-right: 20px;
+}
+
+.message-right {
+    color: white;
+    font-family: inter;
+    margin-right: 10px;
+}
+
+.input {
+    --background: #202020;
+    border-radius: 10px;
+    max-width: 75%;
+    margin-left: 15px;
+    margin-bottom: 15px;
+    margin-top: 16px;
+    height: 41px;
+}
+
+.container-input {
+    display: flex;
+    background-color: #0F0F0F;
+}
+
+.icon{
+    transform: scale(1);
+    padding-bottom: 2px;
+}
+
+ion-fab-button{
+    --background: #007AEA;
+    transform: scale(0.75);
+
+                    padding: 50px 6px 6px 6px;
+*/

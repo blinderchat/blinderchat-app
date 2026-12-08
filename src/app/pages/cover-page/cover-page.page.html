@@ -1,0 +1,19 @@
+﻿<ion-content>
+    <div class="main-wrap">
+
+        <div class="wrapper">
+
+            <ion-icon src="assets/icon/logo.svg"></ion-icon>
+
+            <p [class.ios]="utilities?.getPlatform() === 'ios'">
+                {{ 'conversaciones-seguras' | translate }}
+            </p>
+
+            <div class="button" (click)="redirect()">
+                <p>{{ 'empecemos' | translate }}</p>
+            </div>
+
+        </div>
+
+    </div>
+</ion-content>

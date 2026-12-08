@@ -1,0 +1,19 @@
+<ion-content>
+	<div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+		<div class="header-row">
+			<ion-icon class="volver" name="arrow-back-outline" routerLink="/opciones"></ion-icon>
+			<p class="title">{{ 'usuarios-bloqueados' | translate }}</p>
+		</div>
+	</div>
+
+	<div class="main-wrap">
+		<div class="chats">
+			<div class="chat" *ngFor="let usuario of usuarios">
+				<div class="circle"></div>
+				<p class="name">{{usuario?.name}}</p>
+				<p class="desbloquear" (click)="desbloquearUsuario(usuario?.id)">{{'desbloquear' | translate }}</p>
+			</div>
+		</div>
+	</div>
+</ion-content>
+

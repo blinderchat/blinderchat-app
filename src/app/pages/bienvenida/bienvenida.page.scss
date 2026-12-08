@@ -1,0 +1,100 @@
+ion-content {
+  --background: #0F0F0F;
+}
+
+.pantalla {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'DMSans-Regular';
+}
+
+// Foto de fondo con un degradado que la funde con el negro de abajo
+.fondo {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(15, 15, 15, 0.2) 0%, rgba(15, 15, 15, 0.75) 45%, #0F0F0F 70%),
+    radial-gradient(circle at 50% 25%, rgba(0, 122, 234, 0.35) 0%, rgba(0, 122, 234, 0) 55%),
+    url('../../../assets/imgs/fondo-bienvenida.jpg') center top / cover no-repeat;
+}
+
+.arriba {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .logo {
+    width: 150px;
+    filter: drop-shadow(0 8px 30px rgba(0, 122, 234, 0.45));
+  }
+}
+
+.abajo {
+  position: relative;
+  width: 88%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+.titulo {
+  margin: 0 0 22px;
+  color: white;
+  font-size: 28px;
+  line-height: 1.25;
+}
+
+.ventajas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.ventaja {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #cfcfcf;
+  font-size: 15px;
+
+  .icono {
+    flex: 0 0 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 122, 234, 0.18);
+    color: #4FA8FF;
+    font-size: 18px;
+  }
+}
+
+.pasos {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 18px;
+
+  span {
+    width: 7px;
+    height: 7px;
+    border-radius: 4px;
+    background: #3a3a3a;
+  }
+
+  .actual {
+    width: 22px;
+    background: #007AEA;
+  }
+}
+
+.empezar ion-icon {
+  order: 2;
+}

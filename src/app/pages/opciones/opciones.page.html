@@ -1,0 +1,76 @@
+<ion-content>
+	<div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+		<div class="header-row">
+			<ion-icon class="volver" name="arrow-back-outline" routerLink="/chats"></ion-icon>
+			<p class="title">{{ 'opciones' | translate }}</p>
+		</div>
+	</div>
+
+	<div class="main-wrap">
+		
+		<div class="opciones">
+			<p routerLink="/perfil">{{'perfil' | translate}}</p>
+
+			<p routerLink="/clave-seguridad">{{'clave-seguridad' | translate}}</p>
+
+			<p routerLink="/contactos">{{'contactos' | translate}}</p>
+
+			<p routerLink="/nuevo-contacto">{{'crear-nuevo-contacto' | translate}}</p>
+
+			<p routerLink="/grupos">{{ 'grupos' | translate }}</p>
+
+			<p routerLink="/usuarios-bloqueados">{{'usuarios-bloqueados' | translate}}</p>
+                        <!-- Se cambia desde Perfil -->
+                        <p *ngIf="false" routerLink="/editar-perfil">{{'editar-perfil' | translate}}</p>
+
+			<p routerLink="/idiomas">{{'idiomas' | translate}}</p>
+
+                        <p *ngIf="false" routerLink="/actualizacion">{{ 'actualizacion' | translate }}</p>
+<p *ngIf="false" (click)="comprobarActualizacion()">{{'actualizar-aplicacion' | translate}}</p>
+
+			<p routerLink="/quemar-mensajes">{{'quemar-mensajes' | translate}}</p>
+
+			<p routerLink="/notas">{{'nt-titulo' | translate}}</p>
+
+			<p *ngIf="extrasAndroid" [routerLink]="rutaExtra">{{'ia-titulo' | translate}}</p>
+
+			<p routerLink="/support" class="soporte">
+				{{'support' | translate}}
+				<span class="aviso-soporte" *ngIf="soporteSinLeer > 0">{{ soporteSinLeer }}</span>
+			</p>
+
+			<!-- Filtro de lenguaje ofensivo (solo iOS) -->
+			<div class="filtro" *ngIf="filtro.disponible">
+				<div class="filtro-textos">
+					<p>{{ 'filtro-titulo' | translate }}</p>
+					<span>{{ 'filtro-sub' | translate }}</span>
+				</div>
+				<ion-toggle [checked]="filtro.estaActivo" (ionChange)="cambiarFiltro($event)"></ion-toggle>
+			</div>
+
+			<p routerLink="/algunos-puntos">{{'tu-titulo' | translate}}</p>
+
+			<p (click)="auth?.logout()">{{'cerrar-sesion' | translate}}</p>
+
+			<p class="borrar" (click)="eliminarMiCuenta()">{{'borrar-cuenta' | translate}}</p>
+
+		</div>
+
+	</div>
+</ion-content>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

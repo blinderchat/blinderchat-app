@@ -1,0 +1,19 @@
+<ion-content [scrollY]="false">
+  <div class="calculadora">
+    <div class="pantalla">
+      <span class="valor" [class.pequeno]="pantalla.length > 9">{{ pantalla }}</span>
+    </div>
+
+    <div class="teclado">
+      <ng-container *ngFor="let fila of teclas">
+        <button type="button" *ngFor="let t of fila"
+                class="tecla"
+                [class.operador]="esOperador(t)"
+                [class.funcion]="esFuncion(t)"
+                [class.activo]="t === operador"
+                [class.cero]="t === '0'"
+                (click)="pulsar(t)">{{ t }}</button>
+      </ng-container>
+    </div>
+  </div>
+</ion-content>

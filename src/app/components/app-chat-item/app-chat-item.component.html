@@ -1,0 +1,98 @@
+<div [ngClass]="(icon) ? 'item-left' : 'item-right'">
+  <span class="date">{{ date | date:'HH:mm' }}</span>
+  <div [ngClass]="(icon) ? 'left' : 'right'">
+    <div class="message" (pointerdown)="empezarPulsar($event)" (pointermove)="moverPulsar($event)"
+         (pointerup)="cancelarPulsar()" (pointercancel)="cancelarPulsar()" (pointerleave)="cancelarPulsar()"
+         (contextmenu)="$event.preventDefault()">
+      <p class="remitente" *ngIf="remitente">{{ remitente }}</p>
+
+      <div class="enviando-media" *ngIf="enviando != null; else imagenNormal">
+        <img draggable="false" *ngIf="image" [src]="image" alt="" />
+        <div class="velo">
+          <svg viewBox="0 0 48 48" class="anillo" aria-hidden="true">
+            <circle cx="24" cy="24" r="20" class="fondo"></circle>
+            <circle cx="24" cy="24" r="20" class="avance" [style.stroke-dashoffset]="125.66 * (1 - enviando / 100)"></circle>
+          </svg>
+          <span class="porcentaje">{{ enviando }}%</span>
+        </div>
+      </div>
+      <ng-template #imagenNormal>
+        <img draggable="false" [src]="image" (click)="navigateToImagen(image)" [class.blur-image]="imageBlurred" *ngIf="image" />
+      </ng-template>
+
+      <!-- Foto cifrada de extremo a extremo -->
+      <div class="foto-cifrada" *ngIf="imagenCifrada" [style.aspect-ratio]="proporcionImagen">
+        <img draggable="false" *ngIf="urlImagenCifrada" [src]="urlImagenCifrada" alt="Foto" [class.blur-image]="imageBlurred"
+             (click)="navigateToImagen(urlImagenCifrada, imagenCifrada?.m)" />
+        <ion-spinner *ngIf="cargandoImagen" name="crescent"></ion-spinner>
+        <button *ngIf="errorImagen" type="button" class="reintentar" (click)="cargarImagenCifrada()">
+          No se ha podido cargar la foto. Reintentar
+        </button>
+      </div>
+      <p *ngIf="text">{{ textoVisible }}</p>
+
+      <!-- Vídeo cifrado de extremo a extremo -->
+      <div class="video-cifrado" *ngIf="videoCifrado" [style.aspect-ratio]="proporcionVideo">
+        <button type="button" class="miniatura" (click)="abrirVideo()" aria-label="Reproducir vídeo">
+          <img draggable="false" *ngIf="videoCifrado.t" [src]="videoCifrado.t" alt="" [class.blur-image]="imageBlurred" />
+          <span class="boton">
+            <ion-spinner *ngIf="cargandoVideo" name="crescent"></ion-spinner>
+            <ion-icon *ngIf="!cargandoVideo" name="play"></ion-icon>
+          </span>
+          <span class="info">{{ infoVideo }}</span>
+        </button>
+
+        <p *ngIf="errorVideo" class="error-audio">No se ha podido abrir el vídeo. Toca para reintentar.</p>
+      </div>
+
+      <!-- Nota de voz cifrada de extremo a extremo -->
+      <div class="nota-voz" *ngIf="notaVoz" [class.propia]="!icon">
+        <button
+          type="button"
+          class="play"
+          [disabled]="cargandoAudio"
+          [attr.aria-label]="reproduciendo ? 'Pausar nota de voz' : 'Reproducir nota de voz'"
+          (click)="alternarReproduccion()">
+          <ion-spinner *ngIf="cargandoAudio" name="crescent"></ion-spinner>
+          <ion-icon *ngIf="!cargandoAudio" [name]="reproduciendo ? 'pause' : 'play'"></ion-icon>
+        </button>
+
+        <div class="pista" (click)="buscar($event)">
+          <div class="progreso" [style.width.%]="progreso * 100"></div>
+          <div class="cabezal" [style.left.%]="progreso * 100"></div>
+        </div>
+
+        <span class="duracion">{{ tiempoNotaVoz }}</span>
+      </div>
+      <p *ngIf="notaVoz && errorAudio" class="error-audio">No se ha podido reproducir la nota de voz</p>
+
+      <audio [ngClass]="(icon) ? 'audio-left' : 'audio-right'" controls controlsList="nodownload" (play)="onplayAudio()"
+        (ended)="onAudioEnded()" *ngIf="audio">
+        <source [src]="audio">
+      </audio>
+
+      <!-- Sin ✓: aún no ha llegado a su móvil · ✓: entregado · ✓✓ azul: leído -->
+      <ion-icon *ngIf="visto != 1 && entregado == 1 && !icon" name="checkmark-outline" style="color: white"></ion-icon>
+      <ion-icon *ngIf="visto == 1 && !icon" name="checkmark-done-outline" style="color: #007AEA"></ion-icon>
+    </div>
+  </div>
+</div>
+
+<!-- <div [ngClass]="(icon) ? 'item-left' : 'item-right'">
+
+  <div [ngClass]="(icon) ? 'left' : 'right'">
+    <ion-avatar *ngIf="icon">
+      <img draggable="false" [src]="icon">
+    </ion-avatar>
+
+    <div class="message">
+      <img draggable="false" *ngIf="image" [src]="image">
+      <p>{{ textoVisible }}</p>
+    </div>
+  </div>
+
+  <span class="date">
+    {{date | date:'h:mm a'}}
+  </span>
+
+</div> -->

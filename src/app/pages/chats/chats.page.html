@@ -1,0 +1,87 @@
+<app-loading [text]="'Cargando chats...'" [color]="'primary'" *ngIf="isLoading"></app-loading>
+
+<ion-content *ngIf="!isLoading">
+
+	<div class="header" [class.ios]="utilities?.getPlatform() === 'ios'">
+
+		<ion-row>
+
+			<ion-col>
+				<p class="title">{{'chats' | translate}}</p>
+			</ion-col>
+<ion-col size="auto">
+				<!-- Grupos (con aviso si hay mensajes nuevos) -->
+				<span class="acceso-grupos" routerLink="/grupos" aria-label="Grupos">
+					<ion-icon name="people-outline"></ion-icon>
+					<span class="aviso-grupos" *ngIf="tieneNotificacionGrupo"></span>
+				</span>
+			</ion-col>
+<ion-col size="auto">
+				<span class="acceso-opciones" routerLink="/opciones">
+					<ion-icon name="settings-outline" aria-label="Ajustes"></ion-icon>
+					<span class="aviso-soporte" *ngIf="soporteSinLeer > 0">{{ soporteSinLeer > 9 ? '9+' : soporteSinLeer }}</span>
+				</span>
+			</ion-col>
+
+		</ion-row>
+
+	</div>
+
+	<div class="main-wrap">
+
+		<!--
+		<div class="plus">
+			<ion-icon src="assets/icon/plus.svg" routerLink="/nuevo-chat"></ion-icon>
+		</div>
+		-->
+
+		<div class="alert" *ngIf="tieneSolicitud" id="alert" (click)="navigateToSolicitudesChat()">
+			<ion-row>
+				<ion-col size="auto">
+					<ion-icon src="assets/icon/solicitud.svg"></ion-icon>
+				</ion-col>
+
+				<ion-col>
+					<p>{{'tener-solicitud' | translate}}</p>
+				</ion-col>
+			</ion-row>
+		</div>
+
+		<div class="chats">
+
+			<div class="chat"
+				*ngFor="let usuario of usuarios"
+				(click)="navigateToDetalleChat(usuario)">
+
+				<div *ngIf="!usuario?.is_blocked">
+
+					<div class="circle"></div>
+
+					<p class="nombre-chat">
+						<span class="nombre">{{ usuario?.contacto }}</span>
+						<span class="staff" *ngIf="usuario?.es_staff" aria-label="Staff">
+							<ion-icon name="shield-checkmark"></ion-icon>Staff
+						</span>
+						<span class="estado-chat" *ngIf="usuario?.estado">{{ usuario.estado }}</span>
+					</p>
+
+					<div
+						*ngIf="usuario?.usuarioCorrespondiente.cantidad_mensajes_nuevos > 0"
+						class="circle2">
+
+						{{ usuario?.usuarioCorrespondiente.cantidad_mensajes_nuevos > 99 ? '99+' : usuario?.usuarioCorrespondiente.cantidad_mensajes_nuevos }}
+
+					</div>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</ion-content>
+
+
+

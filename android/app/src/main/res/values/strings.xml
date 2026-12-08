@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Blinder Chat</string>
+    <string name="title_activity_main">Blinder Chat</string>
+    <string name="package_name">my.app</string>
+    <string name="custom_url_scheme">my.app</string>
+    <!-- Notificación de grupo (el servidor envía solo esta clave) -->
+    <string name="notif_mensaje_grupo">Mensaje de grupo</string>
+    <string name="notif_mensaje">Nuevo mensaje</string>
+    <string name="notif_mensaje_voz">Nuevo mensaje de voz</string>
+    <string name="notif_solicitud">Nueva solicitud de chat</string>
+    <string name="icono_calculadora">Calculadora</string>
+    <string name="icono_navegador">Navegador</string>
+    <string name="icono_tiempo">Tiempo</string>
+    <string name="icono_notas">Notas</string>
+    <string name="canal_mensajes">Mensajes</string>
+</resources>

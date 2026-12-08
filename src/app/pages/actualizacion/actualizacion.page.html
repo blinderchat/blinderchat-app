@@ -1,0 +1,39 @@
+<ion-content>
+
+  <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+  	<div class="header-row">
+  		<ion-icon class="volver" name="arrow-back-outline" routerLink="/opciones"></ion-icon>
+  		<p class="title">{{ 'actualizacion' | translate }}</p>
+  	</div>
+  </div>
+
+  <div class="main-wrap">
+
+    <div class="opciones">
+
+      <p>
+        {{ 'actualizacion-texto-1' | translate }}
+      </p>
+
+      <p>
+        {{ 'actualizacion-texto-2' | translate }}
+      </p>
+
+      <ion-button
+        *ngIf="configuracionActualizacion?.activa"
+        expand="block"
+        (click)="abrirActualizacion()">
+        {{ 'actualizar' | translate }}
+      </ion-button>
+
+    </div>
+
+  </div>
+
+</ion-content>
+
+
+
+
+
+

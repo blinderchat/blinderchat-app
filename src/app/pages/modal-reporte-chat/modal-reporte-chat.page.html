@@ -1,0 +1,43 @@
+<div class="reporte">
+  <div class="cabecera">
+    <div class="icono-aviso"><ion-icon name="flag"></ion-icon></div>
+    <div class="titulos">
+      <h2>{{ 'reportar-chat' | translate }}</h2>
+      <p>{{ 'reporte-subtitulo' | translate }}</p>
+    </div>
+    <button class="cerrar" type="button" (click)="closeModal()" aria-label="Cerrar">
+      <ion-icon name="close"></ion-icon>
+    </button>
+  </div>
+
+  <div class="motivos">
+    <button
+      *ngFor="let m of motivos"
+      type="button"
+      class="motivo"
+      [class.elegido]="reportOptions.selectedOption === m.valor"
+      (click)="elegir(m.valor)">
+      <span class="icono"><ion-icon [name]="m.icono"></ion-icon></span>
+      <span class="texto">{{ m.clave | translate }}</span>
+      <span class="marca"><ion-icon name="checkmark"></ion-icon></span>
+    </button>
+  </div>
+
+  <div class="detalle" *ngIf="reportOptions.selectedOption === 'otro'">
+    <label>{{ 'marque-otra-opcion' | translate }}</label>
+    <textarea
+      [(ngModel)]="reportOptions.custom"
+      name="custom"
+      rows="4"
+      maxlength="500"
+      [placeholder]="'reporte-escribe' | translate"></textarea>
+  </div>
+
+  <button
+    type="button"
+    class="enviar"
+    [disabled]="!reportOptions.selectedOption || enviando"
+    (click)="submitReport()">
+    {{ 'mandar-reporte' | translate }}
+  </button>
+</div>

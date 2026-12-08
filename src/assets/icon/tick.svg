@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="66" height="66" viewBox="0 0 66 66">
+  <defs>
+    <filter id="Trazado_18364" x="0" y="0" width="66" height="66" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="1" result="blur"/>
+      <feFlood flood-color="#007aea"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Grupo_9192" data-name="Grupo 9192" transform="translate(-325.22 -736)">
+    <g transform="matrix(1, 0, 0, 1, 325.22, 736)" filter="url(#Trazado_18364)">
+      <path id="Trazado_18364-2" data-name="Trazado 18364" d="M30,0A30,30,0,1,1,0,30,30,30,0,0,1,30,0Z" transform="translate(3 3)" fill="#007aea"/>
+    </g>
+    <path id="Trazado_18375" data-name="Trazado 18375" d="M336.917,760.172l8.515,6.348,11.922-18.656" transform="translate(10.402 12.377)" fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+  </g>
+</svg>

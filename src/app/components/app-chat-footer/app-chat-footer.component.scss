@@ -1,0 +1,203 @@
+
+:host {
+  display: block;
+  width: 100%;
+  position: fixed;
+  left: 0;
+  right: 0;
+
+  /* Sube la barra de escritura 16 px */
+  bottom: calc(var(--chat-keyboard-height, 0px) + 100px);
+
+  z-index: 10001;
+
+  padding-bottom: var(--chat-footer-padding-bottom, 8px);
+  box-sizing: border-box;
+
+  transform: translate3d(0, 0, 0);
+  -webkit-transform: translate3d(0, 0, 0);
+}
+
+.send {
+  width: 90%;
+  margin: auto;
+
+  background-color: #0F0F0F;
+
+  &.ios {
+    margin-bottom: 20px;
+  }
+
+  ion-row {
+    ion-col {
+      display: flex;
+      align-items: center;
+
+      input.chat-input {
+        // Ocupa todo el hueco hasta el primer botón (micrófono o cámara).
+        width: 100%;
+        min-width: 0;
+        height: 35px;
+        box-sizing: border-box;
+        background-color: #202020;
+        border: none;
+        border-radius: 6px;
+        color: white;
+        font-family: "DMSans-Regular";
+        font-size: 15px;
+        padding: 5px 10px;
+        margin-left: -5px;
+        outline: none;
+        -webkit-appearance: none;
+        appearance: none;
+        -webkit-user-select: text;
+        user-select: text;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      input.chat-input:focus {
+        outline: none;
+        box-shadow: none;
+      }
+
+      ion-icon {
+        font-size: 32px;
+        margin-right: -10px;
+      }
+
+      .camara {
+        color: #007aea;
+        margin-left: -5px;
+        transform: scale(1.1);
+
+        &.ios {
+          margin-bottom: 0;
+        }
+      }
+
+      .enviar {
+        margin-left: 10px;
+
+        &.ios {
+          margin-bottom: 0;
+        }
+      }
+
+      .microfono {
+        color: #007aea;
+        margin-left: -2px;
+        margin-right: 2px;
+        font-size: 28px;
+      }
+
+      ion-spinner.enviando {
+        color: #007aea;
+        margin-left: 0;
+        margin-right: 4px;
+        width: 26px;
+        height: 26px;
+      }
+    }
+
+    // Barra mientras se graba una nota de voz.
+    &.grabacion {
+      .barra-grabacion {
+        width: 100%;
+        min-width: 0;
+        height: 35px;
+        margin-left: -5px;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        background-color: #202020;
+        border-radius: 6px;
+        padding: 0 10px 0 6px;
+      }
+
+      .cancelar {
+        color: #ff3b30;
+        font-size: 24px;
+        margin: 0;
+      }
+
+      .estado {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-family: "DMSans-Regular";
+        color: white;
+
+        .punto {
+          width: 10px;
+          height: 10px;
+          border-radius: 50%;
+          background-color: #ff3b30;
+          animation: latido 1s ease-in-out infinite;
+        }
+
+        .tiempo {
+          font-size: 16px;
+          font-variant-numeric: tabular-nums;
+        }
+
+        .limite {
+          font-size: 12px;
+          color: #8a8a8a;
+        }
+      }
+    }
+  }
+
+  @keyframes latido {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.25; }
+  }
+
+  .container {
+    display: flex;
+  }
+
+  .recording-time {
+    position: absolute;
+    right: 48px;
+    bottom: 3vw;
+    z-index: 100;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ff3b30;
+    background: #1a1a1a;
+    border-radius: 14px;
+    padding: 5px 9px;
+  }
+
+  .audio {
+    position: absolute;
+    right: 1vw;
+    bottom: 2vw;
+    z-index: 99;
+    font-size: 26px;
+    color: #ADB2BB;
+    padding-right: 10px;
+
+    &.ios {
+      bottom: 10vw;
+      margin-bottom: -33px;
+    }
+  }
+}
+
+
+/* iPhone: sin márgenes extra; la posición la da colocarBarraIos (pegada al
+   teclado o, sin teclado, justo encima de la raya de inicio, como WhatsApp). */
+:host-context(.plataforma-ios) {
+  // Barra con fondo propio, de lado a lado (la conversación pasa por debajo).
+  background: #0F0F0F;
+
+  .send,
+  .send.ios {
+    margin-bottom: 0;
+    padding: 6px 0;
+  }
+}

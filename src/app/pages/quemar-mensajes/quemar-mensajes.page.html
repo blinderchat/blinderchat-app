@@ -1,0 +1,37 @@
+<ion-content>
+	<div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+		<div class="header-row">
+			<ion-icon class="volver" name="arrow-back-outline" routerLink="/opciones"></ion-icon>
+			<p class="title">{{ 'quemar-mensajes' | translate }}</p>
+		</div>
+	</div>
+
+	<div class="bc-contenido">
+
+		<div class="bc-tarjeta">
+			<div class="bc-cabecera-tarjeta">
+				<div class="bc-icono naranja"><ion-icon name="flame"></ion-icon></div>
+				<div>
+					<p class="bc-titulo">{{ 'qm-titulo' | translate }}</p>
+					<p class="bc-texto">{{ 'qm-intro' | translate }}</p>
+				</div>
+			</div>
+		</div>
+
+		<p class="bc-seccion">{{ 'qm-elige' | translate }}</p>
+
+		<div class="bc-lista" *ngIf="opciones.length; else cargando">
+			<button type="button" class="bc-fila" *ngFor="let o of opciones"
+					[class.activa]="o.id === idActual" [disabled]="guardando" (click)="elegir(o)">
+				<div class="bc-fila-textos">
+					<p class="bc-fila-titulo">{{ texto(o.hora_limite) }}</p>
+					<p class="bc-fila-sub" *ngIf="o.hora_limite == porDefecto">{{ 'qm-por-defecto' | translate }}</p>
+				</div>
+				<ion-icon [name]="o.id === idActual ? 'radio-button-on' : 'radio-button-off'"></ion-icon>
+			</button>
+		</div>
+		<ng-template #cargando><p class="bc-ayuda">{{ 'grupos-cargando-datos' | translate }}</p></ng-template>
+
+		<p class="bc-ayuda nota"><ion-icon name="information-circle-outline"></ion-icon>{{ 'qm-nota' | translate }}</p>
+	</div>
+</ion-content>

@@ -1,0 +1,106 @@
+<ion-content>
+  <div class="pantalla" [class.ios]="utilities?.getPlatform() === 'ios'">
+
+    <!-- ================= Paso 1: datos de la cuenta ================= -->
+    <ng-container *ngIf="!palabras">
+      <div class="volver-fila">
+        <ion-icon class="volver" name="arrow-back-outline" routerLink="/login" [attr.aria-label]="'grupos-volver' | translate"></ion-icon>
+      </div>
+
+      <div class="cabeza">
+        <div class="brillo"></div>
+        <img class="logo" src="assets/imgs/logo.png" alt="Blinder Chat">
+        <p class="titulo">{{ 'rg-titulo' | translate }}</p>
+        <p class="subtitulo">{{ 'rg-subtitulo-sin-email' | translate }}</p>
+      </div>
+
+      <form *ngIf="form" [formGroup]="form" (ngSubmit)="submitForm()">
+        <div class="bc-campo">
+          <label>{{ 'usuario2' | translate }}</label>
+          <div class="bc-input">
+            <ion-icon name="person-outline"></ion-icon>
+            <input type="text" formControlName="name" autocomplete="username" autocapitalize="off" autocorrect="off"
+                   spellcheck="false" maxlength="40" [placeholder]="'usuario2' | translate">
+          </div>
+          <p class="bc-ayuda">{{ 'rg-ayuda-usuario' | translate }}</p>
+        </div>
+
+        <div class="bc-campo">
+          <label>{{ 'contrasenia2' | translate }}</label>
+          <div class="bc-input">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <input [type]="verPass ? 'text' : 'password'" formControlName="password" autocomplete="new-password">
+            <button type="button" class="bc-ojo" (click)="verPass = !verPass">
+              <ion-icon [name]="verPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+            </button>
+          </div>
+          <div class="fuerza" *ngIf="form.get('password').value">
+            <span *ngFor="let i of [1, 2, 3, 4]" [class.llena]="fuerza >= i" [attr.data-nivel]="fuerza"></span>
+          </div>
+          <p class="bc-ayuda">{{ 'rg-ayuda-pass' | translate }}</p>
+        </div>
+
+        <div class="bc-campo">
+          <label>{{ 'repetir-contrasenia2' | translate }}</label>
+          <div class="bc-input">
+            <ion-icon name="lock-closed-outline"></ion-icon>
+            <input [type]="verPass ? 'text' : 'password'" formControlName="password_confirmation" autocomplete="new-password">
+          </div>
+          <p class="bc-error" *ngIf="form.get('password_confirmation').value && form.get('password_confirmation').invalid">{{ 'ep-no-coinciden' | translate }}</p>
+        </div>
+
+        <div class="aviso-palabras">
+          <ion-icon name="key"></ion-icon>
+          <span>{{ 'rg-aviso-previo' | translate }}</span>
+        </div>
+
+        <label class="bc-check terminos">
+          <input type="checkbox" [(ngModel)]="aceptaTerminos" [ngModelOptions]="{ standalone: true }">
+          <span>{{ 'tu-acepto' | translate }} <a routerLink="/algunos-puntos" (click)="$event.stopPropagation()">{{ 'tu-enlace' | translate }}</a></span>
+        </label>
+
+        <button type="submit" class="bc-boton crear" [disabled]="!form.valid || enviando || !aceptaTerminos">
+          <ion-spinner *ngIf="enviando" name="crescent"></ion-spinner>
+          <ng-container *ngIf="!enviando">{{ 'rg-crear' | translate }}<ion-icon name="arrow-forward"></ion-icon></ng-container>
+        </button>
+      </form>
+
+      <p class="pie">
+        {{ 'rg-ya-tienes' | translate }}
+        <a routerLink="/login">{{ 'rg-entrar' | translate }}</a>
+      </p>
+    </ng-container>
+
+    <!-- ================= Paso 2: las 3 palabras secretas ================= -->
+    <ng-container *ngIf="palabras">
+      <div class="cabeza paso2">
+        <div class="bc-icono grande-ok"><ion-icon name="checkmark-circle"></ion-icon></div>
+        <p class="titulo">{{ 'rg-creada-titulo' | translate }}</p>
+        <p class="subtitulo">{{ 'pr-apunta' | translate }}</p>
+      </div>
+
+      <div class="bc-palabras">
+        <div class="bc-palabra" *ngFor="let p of palabras; let i = index">
+          <span class="num">{{ i + 1 }}</span>{{ p }}
+        </div>
+      </div>
+
+      <div class="bc-alerta-roja">
+        <ion-icon name="warning"></ion-icon>
+        <div>
+          <p class="fuerte">{{ 'pr-sin-ellas' | translate }}</p>
+          <p>{{ 'pr-consejo' | translate }}</p>
+        </div>
+      </div>
+
+      <label class="bc-check">
+        <input type="checkbox" [(ngModel)]="apuntadas" [ngModelOptions]="{ standalone: true }">
+        <span>{{ 'pr-he-apuntado' | translate }}</span>
+      </label>
+
+      <button type="button" class="bc-boton" [disabled]="!apuntadas" (click)="finalizar()">
+        {{ 'pr-continuar' | translate }}<ion-icon name="arrow-forward"></ion-icon>
+      </button>
+    </ng-container>
+  </div>
+</ion-content>

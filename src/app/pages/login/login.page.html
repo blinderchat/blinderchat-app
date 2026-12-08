@@ -1,0 +1,54 @@
+<ion-content>
+    <div class="pantalla" [class.ios]="platform.is('ios')">
+
+        <div class="cabeza">
+            <div class="brillo"></div>
+            <img class="logo" src="assets/imgs/logo.png" alt="Blinder Chat">
+            <p class="titulo">{{ 'text-login' | translate }}</p>
+            <p class="subtitulo">{{ 'lg-subtitulo' | translate }}</p>
+        </div>
+
+        <form [formGroup]="form" (ngSubmit)="submitForm()">
+            <div class="bc-campo">
+                <label>{{ 'usuario2' | translate }}</label>
+                <div class="bc-input">
+                    <ion-icon name="person-outline"></ion-icon>
+                    <input type="text" formControlName="nombre_usuario" autocomplete="username"
+                           autocapitalize="off" autocorrect="off" spellcheck="false"
+                           [placeholder]="'usuario2' | translate">
+                </div>
+            </div>
+
+            <div class="bc-campo">
+                <label>{{ 'contrasenia2' | translate }}</label>
+                <div class="bc-input">
+                    <ion-icon name="lock-closed-outline"></ion-icon>
+                    <input [type]="verPass ? 'text' : 'password'" formControlName="password" autocomplete="current-password"
+                           [placeholder]="'contrasenia2' | translate">
+                    <button type="button" class="bc-ojo" (click)="verPass = !verPass">
+                        <ion-icon [name]="verPass ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+                    </button>
+                </div>
+            </div>
+
+            <a class="olvido" routerLink="/forgot-password">{{ 'olvidaste-contrasenia' | translate }}</a>
+
+            <label class="bc-check terminos" *ngIf="!yaAceptados">
+                <input type="checkbox" [(ngModel)]="aceptaTerminos" [ngModelOptions]="{ standalone: true }">
+                <span>{{ 'tu-acepto' | translate }} <a routerLink="/algunos-puntos" (click)="$event.stopPropagation()">{{ 'tu-enlace' | translate }}</a></span>
+            </label>
+
+            <button type="submit" class="bc-boton entrar" [disabled]="form.invalid || !aceptaTerminos">
+                {{ 'entrar' | translate }}<ion-icon name="arrow-forward"></ion-icon>
+            </button>
+        </form>
+
+        <p class="registro">
+            {{ 'no-tienes-cuenta' | translate }}
+            <a routerLink="/register">{{ 'crear-cuenta' | translate }}</a>
+        </p>
+
+        <p class="cifrado"><ion-icon name="shield-checkmark-outline"></ion-icon>{{ 'pf-cifrado' | translate }}</p>
+    </div>
+
+</ion-content>

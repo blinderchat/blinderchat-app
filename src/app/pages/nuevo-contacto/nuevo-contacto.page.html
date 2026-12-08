@@ -1,0 +1,54 @@
+<ion-content>
+  <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+    <div class="header-row">
+      <ion-icon class="volver" name="arrow-back-outline" routerLink="/chats"></ion-icon>
+      <p class="title">{{ 'nuevo-contacto' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="bc-contenido">
+    <form (ngSubmit)="guardarContactoEnviarMensajeYSolicitud()">
+
+      <p class="bc-intro">{{ 'nc-intro' | translate }}</p>
+
+      <div class="bc-campo">
+        <label>{{ 'usuario2' | translate }}</label>
+        <div class="bc-input">
+          <ion-icon name="search-outline"></ion-icon>
+          <input type="text" [(ngModel)]="term" (ngModelChange)="cambioNombre()" name="termInput"
+                 autocomplete="off" autocapitalize="off" (keyup.enter)="buscarUsuarios()"
+                 placeholder="{{ 'busca-usuario' | translate }}">
+          <button type="button" class="bc-ojo" (click)="buscarUsuarios()" [attr.aria-label]="'busca-usuario' | translate">
+            <ion-icon name="arrow-forward-circle"></ion-icon>
+          </button>
+        </div>
+        <p class="bc-ayuda" *ngIf="termId"><ion-icon name="checkmark-circle" class="ok"></ion-icon> {{ 'nc-elegido' | translate }}</p>
+      </div>
+
+      <!-- Resultados de la búsqueda -->
+      <div class="bc-lista resultados" *ngIf="usuarios.length > 0">
+        <button type="button" class="bc-fila" *ngFor="let usuario of usuarios" (click)="mostrarUsuarioSeleccionado(usuario)">
+          <span class="bc-avatar">{{ (usuario.name || '?').charAt(0).toUpperCase() }}</span>
+          <div class="bc-fila-textos">
+            <p class="bc-fila-titulo">{{ usuario.name }}</p>
+            <p class="bc-fila-sub" *ngIf="usuario.nombre_usuario">{{ '@' + usuario.nombre_usuario }}</p>
+          </div>
+          <ion-icon name="add-circle-outline"></ion-icon>
+        </button>
+      </div>
+
+      <div class="bc-campo">
+        <label>{{ 'nc-mensaje' | translate }}</label>
+        <div class="bc-input">
+          <textarea [(ngModel)]="mensaje" name="mensajeInput" maxlength="500"
+                    placeholder="{{ 'hola' | translate }}"></textarea>
+        </div>
+        <p class="bc-ayuda">{{ 'nc-ayuda-mensaje' | translate }}</p>
+      </div>
+
+      <button type="submit" class="bc-boton" [disabled]="!term?.trim() || !mensaje?.trim()">
+        <ion-icon name="paper-plane"></ion-icon>{{ 'nc-enviar' | translate }}
+      </button>
+    </form>
+  </div>
+</ion-content>

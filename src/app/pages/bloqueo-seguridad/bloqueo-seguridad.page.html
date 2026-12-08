@@ -1,0 +1,26 @@
+<ion-content>
+
+  <div class="container">
+
+    <p class="title">
+      {{ 'clave-seguridad' | translate }}
+    </p>
+
+
+    <ion-item>
+      <ion-input
+        type="password"
+        inputmode="numeric"
+        maxlength="6"
+        [(ngModel)]="clave"
+        placeholder="••••••">
+      </ion-input>
+    </ion-item>
+
+    <ion-button expand="block" (click)="desbloquear()">
+      {{ 'entrar' | translate }}
+    </ion-button>
+
+  </div>
+
+</ion-content>

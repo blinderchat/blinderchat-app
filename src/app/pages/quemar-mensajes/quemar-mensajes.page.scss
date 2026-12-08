@@ -1,0 +1,12 @@
+ion-content {
+  --background: #0F0F0F;
+}
+
+.nota {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+  line-height: 1.5;
+
+  ion-icon { flex-shrink: 0; font-size: 16px; }
+}

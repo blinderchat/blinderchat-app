@@ -1,0 +1,66 @@
+<ion-content [fullscreen]="true" class="visor" [scrollY]="false">
+
+  <!-- Foto o vídeo -->
+  <div class="lienzo"
+       (pointerdown)="tocarInicio($event)" (pointermove)="tocarMover($event)"
+       (pointerup)="tocarFin($event)" (pointercancel)="tocarFin($event)">
+    <img *ngIf="tipo === 'imagen' && imagen" [src]="imagen" alt="" draggable="false"
+         [style.transform]="transformacion" [class.animar]="animar" />
+    <video *ngIf="tipo === 'video' && imagen" [src]="imagen" controls autoplay playsinline
+           controlslist="nodownload noplaybackrate"></video>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="barra" [class.oculta]="!barrasVisibles">
+    <button type="button" class="icono" (click)="close()" [attr.aria-label]="'vi-volver' | translate">
+      <ion-icon name="arrow-back"></ion-icon>
+    </button>
+    <span class="titulo">{{ (tipo === 'video' ? 'vi-video' : 'vi-foto') | translate }}</span>
+    <button type="button" class="icono" (click)="guardar()" [disabled]="guardando" [attr.aria-label]="'vi-guardar' | translate">
+      <ion-spinner *ngIf="guardando" name="crescent"></ion-spinner>
+      <ion-icon *ngIf="!guardando" name="download-outline"></ion-icon>
+    </button>
+    <button type="button" class="icono" (click)="abrirReenviar()" [attr.aria-label]="'vi-reenviar' | translate">
+      <ion-icon name="arrow-redo-outline"></ion-icon>
+    </button>
+  </header>
+
+  <!-- Barra inferior (solo fotos: el vídeo ya trae sus controles) -->
+  <footer class="acciones" *ngIf="tipo === 'imagen'" [class.oculta]="!barrasVisibles">
+    <button type="button" (click)="guardar()" [disabled]="guardando">
+      <ion-icon name="download-outline"></ion-icon>
+      <span>{{ 'vi-guardar' | translate }}</span>
+    </button>
+    <button type="button" (click)="abrirReenviar()">
+      <ion-icon name="arrow-redo-outline"></ion-icon>
+      <span>{{ 'vi-reenviar' | translate }}</span>
+    </button>
+  </footer>
+
+  <!-- Reenviar a un contacto -->
+  <div class="hoja-fondo" *ngIf="reenviando" (click)="cerrarReenviar()"></div>
+  <section class="hoja" *ngIf="reenviando" role="dialog" [attr.aria-label]="'vi-reenviar-a' | translate">
+    <div class="asa"></div>
+    <div class="hoja-cabecera">
+      <h2>{{ 'vi-reenviar-a' | translate }}</h2>
+      <button type="button" class="icono" (click)="cerrarReenviar()" aria-label="Cerrar">
+        <ion-icon name="close"></ion-icon>
+      </button>
+    </div>
+    <label class="buscador">
+      <ion-icon name="search-outline"></ion-icon>
+      <input type="search" [(ngModel)]="filtro" [placeholder]="'vi-buscar' | translate" autocomplete="off" />
+    </label>
+    <div class="lista">
+      <ion-spinner *ngIf="cargandoContactos" name="crescent"></ion-spinner>
+      <button type="button" class="contacto" *ngFor="let c of contactosFiltrados" (click)="reenviarA(c)" [disabled]="enviandoA !== null">
+        <span class="inicial">{{ (c?.contacto || '?').charAt(0) | uppercase }}</span>
+        <span class="nombre">{{ c?.contacto }}</span>
+        <ion-spinner *ngIf="enviandoA === +c?.usuarioCorrespondiente?.id" name="crescent"></ion-spinner>
+        <ion-icon *ngIf="enviandoA !== +c?.usuarioCorrespondiente?.id" name="send"></ion-icon>
+      </button>
+      <p class="vacio" *ngIf="!cargandoContactos && contactosFiltrados.length === 0">{{ 'vi-sin-contactos' | translate }}</p>
+    </div>
+  </section>
+
+</ion-content>

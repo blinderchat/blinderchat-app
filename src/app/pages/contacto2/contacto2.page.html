@@ -1,0 +1,55 @@
+<ion-content>
+    <div class="cabecera-app">
+        <div class="header-row">
+            <ion-icon class="volver" name="arrow-back-outline" (click)="volver()"></ion-icon>
+            <p class="title">{{ 'ver-contacto' | translate }}</p>
+        </div>
+    </div>
+
+    <div class="bc-contenido">
+
+        <div class="bc-ficha">
+            <span class="bc-sello grande"></span>
+            <p class="bc-ficha-nombre">{{ usuario?.contacto || usuario }}</p>
+            <p class="bc-ficha-sub" *ngIf="usuario?.nombre_original && usuario.nombre_original !== usuario.contacto">
+                {{ usuario.nombre_original }}
+            </p>
+            <span class="bc-etiqueta staff" *ngIf="usuario?.es_staff"><ion-icon name="shield-checkmark"></ion-icon>Staff</span>
+        </div>
+
+        <p class="bc-seccion">{{ 'vc-datos' | translate }}</p>
+        <div class="bc-lista">
+            <button type="button" class="bc-fila" (click)="navigateToEditarContacto(usuario)">
+                <ion-icon name="person-outline"></ion-icon>
+                <div class="bc-fila-textos">
+                    <p class="bc-fila-sub">{{ 'tu-apodo' | translate }}</p>
+                    <p class="bc-fila-titulo">{{ usuario?.contacto || usuario }}</p>
+                </div>
+                <ion-icon name="create-outline"></ion-icon>
+            </button>
+            <div class="bc-fila" *ngIf="usuario?.nombre_original">
+                <ion-icon name="id-card-outline"></ion-icon>
+                <div class="bc-fila-textos">
+                    <p class="bc-fila-sub">{{ 'nombre-original' | translate }}</p>
+                    <p class="bc-fila-titulo">{{ usuario.nombre_original }}</p>
+                </div>
+            </div>
+            <div class="bc-fila">
+                <ion-icon name="lock-closed-outline"></ion-icon>
+                <div class="bc-fila-textos">
+                    <p class="bc-fila-titulo">{{ 'vc-cifrado' | translate }}</p>
+                    <p class="bc-fila-sub">{{ 'vc-cifrado-sub' | translate }}</p>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="bc-boton peligro reportar" *ngIf="idUsuario && !usuario?.es_staff" (click)="moderacion.bloquear(idUsuario)">
+            <ion-icon name="ban-outline"></ion-icon>{{ 'bloquear-usuario' | translate }}
+        </button>
+
+        <button type="button" id="open-modal" class="bc-boton peligro reportar" *ngIf="!usuario?.es_staff" (click)="showProfileModal()">
+            <ion-icon name="flag-outline"></ion-icon>{{ 'reportar-usuario' | translate }}
+        </button>
+        <p class="bc-ayuda centrado">{{ 'vc-reportar-ayuda' | translate }}</p>
+    </div>
+</ion-content>

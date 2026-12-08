@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="31" height="31" viewBox="0 0 31 31">
+  <g id="Grupo_9188" data-name="Grupo 9188" transform="translate(-324.989 -68.947)">
+    <g id="Grupo_9187" data-name="Grupo 9187" transform="translate(324.947 68.947)">
+      <circle id="Elipse_310" data-name="Elipse 310" cx="15.5" cy="15.5" r="15.5" transform="translate(0.042)" fill="#0f0f0f"/>
+      <g id="Grupo_9185" data-name="Grupo 9185" transform="translate(14.327 8.357)">
+        <circle id="Elipse_311" data-name="Elipse 311" cx="1.5" cy="1.5" r="1.5" transform="translate(-0.285 -0.357)" fill="#707070"/>
+        <circle id="Elipse_312" data-name="Elipse 312" cx="1.5" cy="1.5" r="1.5" transform="translate(-0.285 5.643)" fill="#707070"/>
+        <circle id="Elipse_313" data-name="Elipse 313" cx="1.5" cy="1.5" r="1.5" transform="translate(-0.285 11.643)" fill="#707070"/>
+      </g>
+    </g>
+  </g>
+</svg>

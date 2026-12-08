@@ -1,0 +1,82 @@
+<ion-content>
+  <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+    <div class="header-row">
+      <ion-icon class="volver" name="arrow-back-outline" routerLink="/chats"></ion-icon>
+      <p class="title">{{ 'perfil' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="bc-contenido">
+
+    <div class="bc-ficha">
+      <span class="bc-sello grande"></span>
+      <p class="bc-ficha-nombre">{{ usuario?.name || nombreUsuario }}</p>
+      <p class="bc-ficha-sub" *ngIf="nombreUsuario">{{ '@' + nombreUsuario }}</p>
+    </div>
+
+    <p class="bc-seccion">{{ 'pf-cuenta' | translate }}</p>
+    <div class="bc-lista">
+      <div class="bc-fila">
+        <ion-icon name="person-outline"></ion-icon>
+        <div class="bc-fila-textos">
+          <p class="bc-fila-sub">{{ 'usuario2' | translate }}</p>
+          <p class="bc-fila-titulo">{{ nombreUsuario }}</p>
+        </div>
+      </div>
+      <button type="button" class="bc-fila" (click)="editarEstado()">
+        <ion-icon name="chatbubble-ellipses-outline"></ion-icon>
+        <div class="bc-fila-textos">
+          <p class="bc-fila-sub">{{ 'es-estado' | translate }}</p>
+          <p class="bc-fila-titulo" [class.estado-vacio]="!usuario?.estado">{{ usuario?.estado || ('es-anadir' | translate) }}</p>
+        </div>
+        <ion-icon name="chevron-forward"></ion-icon>
+      </button>
+      <button type="button" class="bc-fila" (click)="navigateToEditarPerfil()">
+        <ion-icon name="key-outline"></ion-icon>
+        <div class="bc-fila-textos">
+          <p class="bc-fila-sub">{{ 'contrasenia2' | translate }}</p>
+          <p class="bc-fila-titulo">••••••••</p>
+        </div>
+        <ion-icon name="chevron-forward"></ion-icon>
+      </button>
+    </div>
+
+    <p class="bc-seccion">{{ 'pf-privacidad' | translate }}</p>
+    <div class="bc-lista">
+      <button type="button" class="bc-fila" routerLink="/palabras-recuperacion">
+        <ion-icon name="key-outline"></ion-icon>
+        <div class="bc-fila-textos">
+          <p class="bc-fila-titulo">{{ 'pr-titulo' | translate }}</p>
+          <p class="bc-fila-sub falta" *ngIf="tienePalabras === false">{{ 'pr-falta' | translate }}</p>
+        </div>
+        <ion-icon name="chevron-forward"></ion-icon>
+      </button>
+      <button type="button" class="bc-fila" routerLink="/clave-seguridad">
+        <ion-icon name="lock-closed-outline"></ion-icon>
+        <div class="bc-fila-textos"><p class="bc-fila-titulo">{{ 'clave-seguridad' | translate }}</p></div>
+        <ion-icon name="chevron-forward"></ion-icon>
+      </button>
+      <button type="button" class="bc-fila" routerLink="/notas">
+        <ion-icon name="document-lock-outline"></ion-icon>
+        <div class="bc-fila-textos"><p class="bc-fila-titulo">{{ 'nt-titulo' | translate }}</p></div>
+        <ion-icon name="chevron-forward"></ion-icon>
+      </button>
+      <button type="button" class="bc-fila" *ngIf="extrasAndroid" [routerLink]="rutaExtra">
+        <ion-icon name="eye-off-outline"></ion-icon>
+        <div class="bc-fila-textos"><p class="bc-fila-titulo">{{ 'ia-titulo' | translate }}</p></div>
+        <ion-icon name="chevron-forward"></ion-icon>
+      </button>
+      <button type="button" class="bc-fila" routerLink="/quemar-mensajes">
+        <ion-icon name="flame-outline"></ion-icon>
+        <div class="bc-fila-textos"><p class="bc-fila-titulo">{{ 'quemar-mensajes' | translate }}</p></div>
+        <ion-icon name="chevron-forward"></ion-icon>
+      </button>
+    </div>
+
+    <p class="bc-ayuda cifrado"><ion-icon name="shield-checkmark-outline"></ion-icon>{{ 'pf-cifrado' | translate }}</p>
+
+    <button type="button" class="bc-boton" (click)="navigateToEditarPerfil()">
+      <ion-icon name="create-outline"></ion-icon>{{ 'editar-perfil' | translate }}
+    </button>
+  </div>
+</ion-content>

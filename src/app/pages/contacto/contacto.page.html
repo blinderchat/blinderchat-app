@@ -1,0 +1,39 @@
+<ion-content>
+        <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+                <div class="header-row">
+                        <ion-icon class="volver" name="arrow-back-outline" routerLink="/contactos"></ion-icon>
+                        <p class="title">{{ 'ver-contacto' | translate }}</p>
+                </div>
+        </div>
+
+        <div class="bc-contenido">
+                <div class="bc-ficha">
+                        <span class="bc-sello grande"></span>
+                        <p class="bc-ficha-nombre">{{ contacto?.nombre }}</p>
+                        <p class="bc-ficha-sub" *ngIf="contacto?.nombre_original && contacto.nombre_original !== contacto.nombre">{{ contacto.nombre_original }}</p>
+                </div>
+
+                <p class="bc-seccion">{{ 'vc-datos' | translate }}</p>
+                <div class="bc-lista">
+                        <button type="button" class="bc-fila" (click)="navigateToEditarContacto()">
+                                <ion-icon name="person-outline"></ion-icon>
+                                <div class="bc-fila-textos">
+                                        <p class="bc-fila-sub">{{ 'tu-apodo' | translate }}</p>
+                                        <p class="bc-fila-titulo">{{ contacto?.nombre }}</p>
+                                </div>
+                                <ion-icon name="create-outline"></ion-icon>
+                        </button>
+                        <div class="bc-fila" *ngIf="contacto?.nombre_original">
+                                <ion-icon name="id-card-outline"></ion-icon>
+                                <div class="bc-fila-textos">
+                                        <p class="bc-fila-sub">{{ 'nombre-original' | translate }}</p>
+                                        <p class="bc-fila-titulo">{{ contacto.nombre_original }}</p>
+                                </div>
+                        </div>
+                </div>
+
+                <button type="button" class="bc-boton abrir" (click)="abrirChat()">
+                        <ion-icon name="chatbubble-ellipses-outline"></ion-icon>{{ 'vc-abrir-chat' | translate }}
+                </button>
+        </div>
+</ion-content>

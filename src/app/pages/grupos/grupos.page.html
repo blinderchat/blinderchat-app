@@ -1,0 +1,36 @@
+<ion-content>
+
+        <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+        	<div class="header-row">
+        		<ion-icon class="volver" name="arrow-back-outline" routerLink="/chats" [attr.aria-label]="'grupos-volver' | translate"></ion-icon>
+        		<p class="title">{{ 'grupos' | translate }}</p>
+        		<ion-icon class="accion" name="add-circle-outline" routerLink="/nuevo-grupo" [attr.aria-label]="'crear-grupo' | translate"></ion-icon>
+        	</div>
+        </div>
+
+        <div class="main-wrap">
+
+                <p class="cargando" *ngIf="isLoading && grupos.length === 0">{{ 'grupos-cargando' | translate }}</p>
+
+                <button type="button" class="grupo" *ngFor="let grupo of grupos" (click)="abrirGrupo(grupo)">
+                        <span class="inicial">{{ (grupo?.nombre || '?').charAt(0).toUpperCase() }}</span>
+
+                        <span class="grupo-info">
+                                <span class="nombre">{{ grupo?.nombre }}</span>
+                                <span class="descripcion" *ngIf="grupo?.descripcion">{{ grupo?.descripcion }}</span>
+                        </span>
+
+                        <span *ngIf="grupo?.mensajes_nuevos > 0" class="mensajes-nuevos-grupo">{{ grupo?.mensajes_nuevos }}</span>
+                </button>
+
+                <!-- Sin grupos: explicación y acceso directo -->
+                <div class="sin-grupos" *ngIf="!isLoading && grupos.length === 0">
+                        <ion-icon name="people-outline"></ion-icon>
+                        <p class="titulo">{{ 'grupos-sin-grupos' | translate }}</p>
+                        <p class="texto">{{ 'grupos-sin-grupos-texto' | translate }}</p>
+                        <button type="button" class="crear" routerLink="/nuevo-grupo">{{ 'crear-grupo' | translate }}</button>
+                </div>
+
+        </div>
+
+</ion-content>

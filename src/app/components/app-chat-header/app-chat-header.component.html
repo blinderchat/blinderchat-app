@@ -1,0 +1,12 @@
+<div class="chat-toolbar">
+  <div class="chat-buttons-start">
+    <ng-content></ng-content>
+  </div>
+
+  <div class="chat-title">
+    <p class="chatName">{{chatName}}</p>
+    <p class="lastMessage">
+      Último mensaje {{lastMessage | date:'h:mm a'}}
+    </p>
+  </div>
+</div>

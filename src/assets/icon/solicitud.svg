@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="36" height="36" viewBox="0 0 36 36">
+  <defs>
+    <filter id="Trazado_18397" x="0" y="0" width="36" height="36" filterUnits="userSpaceOnUse">
+      <feOffset input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="1" result="blur"/>
+      <feFlood flood-color="#007aea"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Grupo_9193" data-name="Grupo 9193" transform="translate(-109 -674)">
+    <g transform="matrix(1, 0, 0, 1, 109, 674)" filter="url(#Trazado_18397)">
+      <g id="Trazado_18397-2" data-name="Trazado 18397" transform="translate(3 3)" fill="none">
+        <path d="M15,0A15,15,0,1,1,0,15,15,15,0,0,1,15,0Z" stroke="none"/>
+        <path d="M 15 1.999996185302734 C 11.52758026123047 1.999996185302734 8.262990951538086 3.352235794067383 5.807609558105469 5.8076171875 C 3.352239608764648 8.262996673583984 2 11.5275764465332 2 15.00000667572021 C 2 18.47243690490723 3.352239608764648 21.73701667785645 5.807609558105469 24.19239616394043 C 8.262990951538086 26.64777755737305 11.52758026123047 28.0000171661377 15 28.0000171661377 C 18.47241973876953 28.0000171661377 21.73701095581055 26.64777755737305 24.19239044189453 24.19239616394043 C 26.64776039123535 21.73701667785645 28 18.47243690490723 28 15.00000667572021 C 28 11.5275764465332 26.64776039123535 8.262996673583984 24.19239044189453 5.8076171875 C 21.73701095581055 3.352235794067383 18.47241973876953 1.999996185302734 15 1.999996185302734 M 15 -3.814697265625e-06 C 23.28426933288574 -3.814697265625e-06 30 6.715736389160156 30 15.00000667572021 C 30 23.28427696228027 23.28426933288574 30.0000171661377 15 30.0000171661377 C 6.715730667114258 30.0000171661377 0 23.28427696228027 0 15.00000667572021 C 0 6.715736389160156 6.715730667114258 -3.814697265625e-06 15 -3.814697265625e-06 Z" stroke="none" fill="#fff"/>
+      </g>
+    </g>
+    <g id="question_mark" data-name="question mark" transform="translate(115 680)">
+      <path id="Trazado_18394" data-name="Trazado 18394" d="M16,13a3.279,3.279,0,0,1,3.5-3h1A3.279,3.279,0,0,1,24,13a3,3,0,0,1-2,3,4.166,4.166,0,0,0-2,4" transform="translate(-8 -5)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+      <path id="Trazado_18395" data-name="Trazado 18395" d="M24,38v.01" transform="translate(-12 -19)" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"/>
+      <path id="Trazado_18396" data-name="Trazado 18396" d="M0,0H24V24H0Z" fill="none"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,46 @@
+<ion-content>
+  <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+    <div class="header-row">
+      <ion-icon class="volver" name="arrow-back-outline" routerLink="/opciones"></ion-icon>
+      <p class="title">{{ 'ia-titulo' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="bc-contenido">
+    <div class="bc-tarjeta">
+      <div class="bc-cabecera-tarjeta">
+        <div class="bc-icono"><ion-icon name="eye-off"></ion-icon></div>
+        <div>
+          <p class="bc-titulo">{{ 'ia-intro-titulo' | translate }}</p>
+          <p class="bc-texto">{{ 'ia-intro' | translate }}</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="bc-ayuda" *ngIf="!disponible">{{ 'ia-no-disponible' | translate }}</p>
+
+    <div class="rejilla" *ngIf="disponible">
+      <button type="button" class="opcion" *ngFor="let icono of iconos"
+              [class.activa]="icono === actual" [disabled]="cambiando" (click)="elegir(icono)">
+        <img [src]="'assets/iconos-app/' + icono + '.png'" alt="">
+        <span class="nombre">{{ ('ia-' + icono) | translate }}</span>
+        <span class="marca" *ngIf="icono === actual"><ion-icon name="checkmark-circle"></ion-icon></span>
+      </button>
+    </div>
+
+    <div class="bc-tarjeta calc" *ngIf="disponible && actual === 'calculadora'">
+      <div class="bc-cabecera-tarjeta">
+        <div class="bc-icono naranja"><ion-icon name="calculator"></ion-icon></div>
+        <div>
+          <p class="bc-titulo">{{ 'ia-calc-titulo' | translate }}</p>
+          <p class="bc-texto">{{ 'ia-calc-texto' | translate }}</p>
+        </div>
+      </div>
+      <button type="button" class="bc-boton secundario" (click)="cambiarCodigo()">
+        <ion-icon name="key-outline"></ion-icon>{{ 'ia-cambiar-codigo' | translate }}
+      </button>
+    </div>
+
+    <p class="bc-ayuda nota"><ion-icon name="information-circle-outline"></ion-icon>{{ (esIos ? 'ia-nota-ios' : 'ia-nota') | translate }}</p>
+  </div>
+</ion-content>

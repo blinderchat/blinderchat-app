@@ -1,0 +1,21 @@
+<ion-app>
+  <div
+    *ngIf="isLoading"
+    style="position: fixed; inset: 0; z-index: 99999; background: #0F0F0F;">
+  </div>
+
+  <ion-router-outlet></ion-router-outlet>
+
+  <!-- Cuenta bloqueada desde el panel (en cualquier pantalla) -->
+  <div class="bc-baneo" *ngIf="bloqueo.aviso | async as aviso" (click)="bloqueo.cerrar()">
+    <div class="bc-baneo-caja" (click)="$event.stopPropagation()">
+      <div class="bc-baneo-icono"><ion-icon name="ban-outline"></ion-icon></div>
+      <h2>{{ 'bn-titulo' | translate }}</h2>
+      <p *ngIf="!aviso.permanente">{{ 'bn-hasta' | translate }}</p>
+      <p class="bc-baneo-fecha" *ngIf="!aviso.permanente">{{ aviso.fecha }}</p>
+      <p *ngIf="aviso.permanente">{{ 'bn-siempre' | translate }}</p>
+      <p class="bc-baneo-nota">{{ 'bn-nota' | translate }}</p>
+      <button type="button" class="bc-baneo-boton" (click)="bloqueo.cerrar()">{{ 'bn-entendido' | translate }}</button>
+    </div>
+  </div>
+</ion-app>

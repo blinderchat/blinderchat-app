@@ -1,0 +1,54 @@
+<ion-content>
+	<div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+		<div class="header-row">
+			<ion-icon class="volver" name="arrow-back-outline" routerLink="/chats"></ion-icon>
+			<p class="title">{{ 'nuevo-mensaje' | translate }}</p>
+		</div>
+	</div>
+
+	<div class="main-wrap">
+		<div class="searchbar">
+			<input type="text" placeholder="Aa" [(ngModel)]="searchTerm" id="searchInput" (keyup)="buscarEnChatsoGrupos()">
+			<ion-icon src="assets/icon/lupita.svg"></ion-icon>
+		</div>
+
+
+		<div class="button" routerLink="/nuevo-contacto">
+			<p>{{'crear-nuevo-contacto' | translate}}</p>
+		</div>
+
+		<div class="button" routerLink="/nuevo-grupo">
+			<p>{{'crear-nuevo-grupo' | translate}}</p>
+		</div>
+
+		<ion-row>
+			<ion-col>
+				<div class="type-on" id="chats-button" (click)="changeToChats()">
+					<p>{{'chats' | translate}}</p>
+				</div>
+			</ion-col>
+		
+			<ion-col>
+				<div class="type" id="grupos-button" (click)="changeToGrupos()">
+					<p>{{'grupos' | translate}}</p>
+				</div>
+			</ion-col>
+		</ion-row>
+		
+		<div [ngSwitch]="seccionActual">
+			<div class="chats" id="chats-wrap" *ngSwitchCase="'chats'">
+				<div class="chat" *ngFor="let usuario of usuarios" (click)="navigateToDetalleChat(usuario)">
+				   <div class="circle"></div>
+				   <p>{{ usuario?.contacto }}</p>
+				</div>
+			 </div>
+			<div class="grupos" id="grupos-wrap" *ngSwitchCase="'grupos'">
+				<div class="chat" *ngFor="let grupo of datosGrupos" (click)="navigateToDetalleChatGrupo(grupo)">
+					<div class="circle"></div>
+					<p>{{ grupo.nombre }}</p>
+				</div>
+			</div>
+		</div>
+		
+	</div>
+</ion-content>

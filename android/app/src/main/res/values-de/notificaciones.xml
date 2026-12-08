@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="notif_mensaje_grupo">Gruppennachricht</string>
+    <string name="notif_mensaje">Neue Nachricht</string>
+    <string name="notif_mensaje_voz">Neue Sprachnachricht</string>
+    <string name="notif_solicitud">Neue Chat-Anfrage</string>
+    <string name="icono_calculadora">Rechner</string>
+    <string name="icono_navegador">Browser</string>
+    <string name="icono_tiempo">Wetter</string>
+    <string name="icono_notas">Notizen</string>
+    <string name="canal_mensajes">Nachrichten</string>
+</resources>

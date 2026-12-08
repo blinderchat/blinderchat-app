@@ -1,0 +1,231 @@
+<ion-content scrollY="true">
+
+  <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+  	<div class="header-row">
+  		<ion-icon class="volver" name="arrow-back-outline" routerLink="/opciones"></ion-icon>
+  		<p class="title">{{ 'idiomas' | translate }}</p>
+  	</div>
+  </div>
+
+
+  <p class="actual">
+    {{'idioma-actual' | translate}}
+  </p>
+
+
+  <div
+    class="container-languages"
+    *ngFor="let idiomaItem of idiomas">
+
+    <div
+      class="bt"
+      [class.checked]="idioma === idiomaItem.codigoIdioma"
+      (click)="seleccionarIdioma(idiomaItem.codigoIdioma); $event.stopPropagation()"
+      [hidden]="idioma !== idiomaItem.codigoIdioma">
+
+      <div class="content-actual">
+
+        <img
+          class="country"
+          [src]="idiomaItem.imagen"
+          alt="">
+
+        <p class="language">
+          {{ idiomaItem.nombre }}
+        </p>
+
+        <ion-checkbox
+          labelPlacement="end"
+          class="checked-actual"
+          [checked]="idioma === idiomaItem.codigoIdioma">
+        </ion-checkbox>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <p class="cambiar">
+    {{'selecciona' | translate}}
+  </p>
+
+
+  <div class="container-languages">
+
+    <div
+      class="bt"
+      (click)="seleccionarIdioma('es'); $event.stopPropagation()"
+      [class.ios]="utilities?.getPlatform() === 'ios'">
+
+      <div class="content">
+
+        <img
+          class="country"
+          src="assets/imgs/espania.png"
+          alt="">
+
+        <p class="language">
+          Español
+        </p>
+
+      </div>
+
+      <ion-checkbox
+        labelPlacement="end"
+        [checked]="idioma === 'es'">
+      </ion-checkbox>
+
+    </div>
+
+  </div>
+
+
+  <div class="container-languages">
+
+    <div
+      class="bt"
+      (click)="seleccionarIdioma('en'); $event.stopPropagation()"
+      [class.ios]="utilities?.getPlatform() === 'ios'">
+
+      <div class="content">
+
+        <img
+          class="country"
+          src="assets/imgs/ingles.png"
+          alt="">
+
+        <p class="language">
+          English
+        </p>
+
+      </div>
+
+      <ion-checkbox
+        labelPlacement="end"
+        [checked]="idioma === 'en'"
+        class="checkbox-en">
+      </ion-checkbox>
+
+    </div>
+
+  </div>
+
+
+  <div class="container-languages">
+
+    <div
+      class="bt"
+      (click)="seleccionarIdioma('it'); $event.stopPropagation()"
+      [class.ios]="utilities?.getPlatform() === 'ios'">
+
+      <div class="content">
+
+        <img
+          class="country"
+          src="assets/imgs/italiano.png"
+          alt="">
+
+        <p class="language">
+          Italiano
+        </p>
+
+      </div>
+
+      <ion-checkbox
+        labelPlacement="end"
+        [checked]="idioma === 'it'"
+        class="checkbox-en">
+      </ion-checkbox>
+
+    </div>
+
+  </div>
+
+
+  <div class="container-languages">
+
+    <div
+      class="bt"
+      (click)="seleccionarIdioma('de'); $event.stopPropagation()"
+      [class.ios]="utilities?.getPlatform() === 'ios'">
+
+      <div class="content">
+
+        <img
+          class="country"
+          src="assets/imgs/aleman.png"
+          alt="">
+
+        <p class="language">
+          Deutsch
+        </p>
+
+      </div>
+
+      <ion-checkbox
+        labelPlacement="end"
+        [checked]="idioma === 'de'">
+      </ion-checkbox>
+
+    </div>
+
+  </div>
+
+
+  <div class="container-languages">
+
+    <div
+      class="bt"
+      (click)="seleccionarIdioma('fr'); $event.stopPropagation()"
+      [class.ios]="utilities?.getPlatform() === 'ios'">
+
+      <div class="content">
+
+        <img
+          class="country"
+          src="assets/imgs/frances.png"
+          alt="">
+
+        <p class="language">
+          Français
+        </p>
+
+      </div>
+
+      <ion-checkbox
+        labelPlacement="end"
+        [checked]="idioma === 'fr'">
+      </ion-checkbox>
+
+    </div>
+
+  </div>
+
+</ion-content>
+
+
+<ion-footer>
+
+  <div class="container-input">
+
+    <ion-fab
+      vertical="bottom"
+      horizontal="end"
+      [routerLink]="['/opciones']">
+
+      <ion-fab-button>
+
+        <img
+          class="icon"
+          src="assets/imgs/check.png"
+          alt="">
+
+      </ion-fab-button>
+
+    </ion-fab>
+
+  </div>
+
+</ion-footer>

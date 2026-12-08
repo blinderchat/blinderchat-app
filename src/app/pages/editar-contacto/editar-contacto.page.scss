@@ -1,0 +1,23 @@
+﻿ion-content {
+  --background: #0F0F0F;
+}
+
+ion-spinner {
+  color: white;
+}
+
+.usar-original {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: -2px 0 18px;
+  padding: 8px 14px;
+  border: 1px solid #333;
+  border-radius: 20px;
+  background: #1a1a1a;
+  color: #4FA8FF;
+  font-family: 'DMSans-Regular';
+  font-size: 13px;
+
+  ion-icon { font-size: 16px; }
+}

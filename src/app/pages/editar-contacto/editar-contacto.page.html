@@ -1,0 +1,42 @@
+<ion-content>
+  <div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+    <div class="header-row">
+      <ion-icon class="volver" name="arrow-back-outline" (click)="volver()"></ion-icon>
+      <p class="title">{{ 'ap-titulo' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="bc-contenido">
+    <div class="bc-ficha">
+      <span class="bc-sello grande"></span>
+      <p class="bc-ficha-nombre">{{ form?.get('name')?.value?.trim() || original || ('tu-apodo' | translate) }}</p>
+      <p class="bc-ficha-sub" *ngIf="original">{{ 'nombre-original' | translate }}: {{ original }}</p>
+    </div>
+
+    <form *ngIf="form" [formGroup]="form" (ngSubmit)="submitForm()">
+      <div class="bc-campo">
+        <label>{{ 'tu-apodo' | translate }}</label>
+        <div class="bc-input">
+          <ion-icon name="person-outline"></ion-icon>
+          <input type="text" formControlName="name" maxlength="60" autocomplete="off"
+                 [placeholder]="original || ('tu-apodo' | translate)">
+          <button type="button" class="bc-ojo" *ngIf="form.get('name')?.value" (click)="form.get('name')?.setValue('')"
+                  [attr.aria-label]="'grupos-cancelar' | translate">
+            <ion-icon name="close-circle"></ion-icon>
+          </button>
+        </div>
+        <p class="bc-ayuda">{{ 'ap-ayuda' | translate }}</p>
+      </div>
+
+      <button type="button" class="usar-original" *ngIf="original && form.get('name')?.value !== original"
+              (click)="form.get('name')?.setValue(original)">
+        <ion-icon name="refresh-outline"></ion-icon>{{ 'usar-nombre-original' | translate }}
+      </button>
+
+      <button type="submit" class="bc-boton" [disabled]="!contacto?.id_usuario_editado || guardando || !hayCambios">
+        <ion-spinner *ngIf="guardando" name="crescent"></ion-spinner>
+        <ng-container *ngIf="!guardando"><ion-icon name="checkmark"></ion-icon>{{ 'ap-guardar' | translate }}</ng-container>
+      </button>
+    </form>
+  </div>
+</ion-content>

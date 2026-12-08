@@ -1,0 +1,17 @@
+{
+  "project_info": {
+    "project_number": "TU_NUMERO_DE_PROYECTO",
+    "project_id": "tu-proyecto-firebase",
+    "storage_bucket": "tu-proyecto-firebase.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:TU_NUMERO_DE_PROYECTO:android:TU_ID_DE_APP",
+        "android_client_info": { "package_name": "com.blinderchat.chat" }
+      },
+      "api_key": [ { "current_key": "TU_CLAVE_DE_FIREBASE" } ]
+    }
+  ],
+  "configuration_version": "1"
+}

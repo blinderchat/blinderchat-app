@@ -1,0 +1,15 @@
+<ion-content>
+  <div class="cabecera-app" [class.ios]="ios">
+    <div class="header-row">
+      <ion-icon class="volver" name="arrow-back-outline" (click)="volver()"></ion-icon>
+      <p class="title">{{ 'tu-titulo' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="main-wrap">
+    <p class="intro">{{ 'tu-intro' | translate }}</p>
+    <ol class="puntos">
+      <li *ngFor="let p of puntos">{{ p | translate }}</li>
+    </ol>
+  </div>
+</ion-content>

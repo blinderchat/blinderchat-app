@@ -1,0 +1,40 @@
+<div class="chat-screen">
+
+  <div class="chat-header">
+    <div class="chat-title">
+      {{ chatName }}
+    </div>
+  </div>
+
+  <ion-content
+    #content
+    [scrollY]="false"
+    [forceOverscroll]="false"
+    class="chat-content">
+
+    <div class="chat-wrapper">
+
+      <app-loading
+        [text]="'Cargando mensajes...'"
+        [color]="'dark'"
+        *ngIf="isLoading">
+      </app-loading>
+
+      <app-chat-item
+        *ngFor="let message of messages"
+        [icon]="message?.avatar"
+        [text]="message?.texto"
+        [image]="message?.imagen"
+        [date]="message?.created_at">
+      </app-chat-item>
+
+    </div>
+
+  </ion-content>
+
+  <app-chat-footer
+    [placeholder]="'Escribe tu mensaje'"
+    (sendText)="sendMessage($event)">
+  </app-chat-footer>
+
+</div>

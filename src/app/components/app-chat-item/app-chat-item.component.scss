@@ -1,0 +1,306 @@
+.left {
+	width: 100%;
+	overflow: hidden;
+	display: block;
+	margin-left: -9px;
+
+	ion-avatar {
+		width: 35px;
+		height: 35px;
+		float: left;
+	}
+
+	.message {
+		float: left;
+		margin-left: 10px;
+		border-left: 1px solid #007AEA;
+	}
+}
+
+.right {
+	width: 100%;
+	overflow: hidden;
+	display: block;
+	margin-right: 10px;
+
+	.message {
+		float: right;
+		border-right: 1px solid #CBEA00;
+	}
+}
+
+
+.item-left {
+
+	.hora {
+		margin-left: 13vw;
+	}
+}
+
+.item-right {
+	overflow: hidden;
+
+	.date {
+		margin-bottom: 1vw;
+		float: right;
+	}
+}
+
+
+p {
+	margin: 0;
+}
+
+.date {
+	font-size: 10px;
+	color: grey;
+	font-weight: lighter;
+}
+
+.message {
+	color: white;
+	font-size: 16px;
+	padding: 10px;
+	float: left;
+	position: relative;
+	max-width: 70%;
+
+	img{
+		border-radius: 10px;
+	}
+
+	img.blur-image {
+		filter: blur(10px);
+	}
+
+	p {
+		user-select: none;
+		-webkit-user-select: none;
+		-webkit-touch-callout: none;
+	}
+}
+
+.nota-voz {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 60vw;
+	max-width: 260px;
+
+	.play {
+		flex: 0 0 auto;
+		width: 38px;
+		height: 38px;
+		border-radius: 50%;
+		border: none;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background-color: #007AEA;
+		color: white;
+		font-size: 20px;
+
+		ion-spinner {
+			width: 20px;
+			height: 20px;
+			color: white;
+		}
+	}
+
+	.pista {
+		position: relative;
+		flex: 1 1 auto;
+		height: 24px;
+		cursor: pointer;
+
+		// Línea de fondo
+		&::before {
+			content: '';
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 50%;
+			height: 3px;
+			transform: translateY(-50%);
+			border-radius: 2px;
+			background-color: #3a3a3a;
+		}
+
+		.progreso {
+			position: absolute;
+			left: 0;
+			top: 50%;
+			height: 3px;
+			transform: translateY(-50%);
+			border-radius: 2px;
+			background-color: #007AEA;
+			pointer-events: none;
+		}
+
+		.cabezal {
+			position: absolute;
+			top: 50%;
+			width: 12px;
+			height: 12px;
+			border-radius: 50%;
+			transform: translate(-50%, -50%);
+			background-color: #007AEA;
+			pointer-events: none;
+		}
+	}
+
+	.duracion {
+		flex: 0 0 auto;
+		font-size: 12px;
+		color: #b5b5b5;
+		font-variant-numeric: tabular-nums;
+		min-width: 32px;
+		text-align: right;
+	}
+
+	// Mensajes propios, con el color del borde derecho.
+	&.propia {
+		.play,
+		.pista .progreso,
+		.pista .cabezal {
+			background-color: #CBEA00;
+		}
+
+		.play {
+			color: #0F0F0F;
+
+			ion-spinner {
+				color: #0F0F0F;
+			}
+		}
+	}
+}
+
+.error-audio {
+	font-size: 12px;
+	color: #ff6b6b;
+	margin-top: 4px;
+}
+
+audio.audio-right {
+	transform: scale(0.9);
+	height: 50px;
+	margin-left: -82px;
+}
+
+audio.audio-left {
+	transform: scale(0.9);
+	height: 50px;
+	margin-left: -13px;
+}
+// Nombre de quien escribe (grupos)
+.remitente {
+	margin: 0 0 4px;
+	color: #CBEA00;
+	font-family: 'DMSans-Bold';
+	font-size: 12px;
+}
+
+// Foto cifrada: se reserva el hueco con su proporción mientras se descifra.
+.foto-cifrada {
+	position: relative;
+	// Recuadro bajo: una foto vertical no ocupa media conversación; al tocarla se ve entera.
+	max-height: 320px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 60vw;
+	max-width: 260px;
+	min-height: 120px;
+	border-radius: 10px;
+	overflow: hidden;
+	background-color: #1c1c1c;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		border-radius: 10px;
+	}
+
+	ion-spinner {
+		color: #007AEA;
+	}
+
+	.reintentar {
+		padding: 10px;
+		border: 0;
+		background: transparent;
+		color: #ff6b6b;
+		font-size: 12px;
+	}
+}
+
+/* Mantener pulsada una foto o un vídeo abre las opciones (no arrastra la imagen). */
+.message img,
+.message .miniatura {
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+
+// Foto o vídeo enviándose: la vista previa con el porcentaje encima.
+.enviando-media {
+	position: relative;
+	width: 60vw;
+	max-width: 260px;
+	min-height: 120px;
+	max-height: 320px;
+	border-radius: 10px;
+	overflow: hidden;
+	background-color: #1c1c1c;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 320px;
+		object-fit: cover;
+		border-radius: 10px;
+	}
+
+	.velo {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: rgba(0, 0, 0, 0.45);
+	}
+
+	.anillo {
+		width: 64px;
+		height: 64px;
+		transform: rotate(-90deg);
+
+		circle {
+			fill: none;
+			stroke-width: 4;
+		}
+
+		.fondo {
+			stroke: rgba(255, 255, 255, 0.25);
+		}
+
+		.avance {
+			stroke: #ffffff;
+			stroke-linecap: round;
+			stroke-dasharray: 125.66;
+			transition: stroke-dashoffset 0.2s linear;
+		}
+	}
+
+	.porcentaje {
+		position: absolute;
+		color: #ffffff;
+		font-size: 14px;
+		font-weight: 700;
+	}
+}

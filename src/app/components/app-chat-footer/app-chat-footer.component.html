@@ -1,0 +1,105 @@
+<div class="send" [class.ios]="utilities?.getPlatform() === 'ios'">
+
+  <!-- ESCRIBIR -->
+  <ion-row *ngIf="!grabando">
+
+    <ion-col>
+
+      <input
+        #entrada
+        type="text"
+        enterkeyhint="send"
+        [placeholder]="placeholder"
+        [(ngModel)]="message.texto"
+        (keydown.enter)="$event.preventDefault(); onSendText()"
+        class="chat-input"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="sentences"
+        spellcheck="false">
+
+    </ion-col>
+
+    <!-- Micrófono · cámara · enviar -->
+    <ion-col size="auto" *ngIf="permitirNotaVoz">
+
+      <ion-spinner
+        *ngIf="enviandoNotaVoz"
+        name="crescent"
+        class="enviando">
+      </ion-spinner>
+
+      <ion-icon
+        *ngIf="!enviandoNotaVoz"
+        name="mic"
+        class="microfono"
+        aria-label="Grabar nota de voz"
+        (click)="empezarGrabacion()">
+      </ion-icon>
+
+    </ion-col>
+
+    <ion-col size="auto">
+
+      <ion-icon
+        name="camera"
+        class="camara"
+        (click)="addImage()">
+      </ion-icon>
+
+    </ion-col>
+
+    <ion-col size="auto">
+
+      <ion-icon
+        src="assets/icon/enviar.svg"
+        (pointerdown)="$event.preventDefault()"
+        (mousedown)="$event.preventDefault()"
+        (click)="onSendText()"
+        aria-label="Enviar"
+        class="enviar">
+      </ion-icon>
+
+    </ion-col>
+
+  </ion-row>
+
+  <!-- GRABANDO -->
+  <ion-row *ngIf="grabando" class="grabacion">
+
+    <!-- La barra llega hasta el botón de enviar, como el campo de texto -->
+    <ion-col>
+
+      <div class="barra-grabacion">
+
+        <ion-icon
+          name="trash-outline"
+          class="cancelar"
+          aria-label="Descartar nota de voz"
+          (click)="cancelarGrabacion()">
+        </ion-icon>
+
+        <div class="estado">
+          <span class="punto"></span>
+          <span class="tiempo">{{ tiempoGrabacion }}</span>
+          <span class="limite">/ 5:00</span>
+        </div>
+
+      </div>
+
+    </ion-col>
+
+    <ion-col size="auto">
+
+      <ion-icon
+        src="assets/icon/enviar.svg"
+        class="enviar"
+        aria-label="Enviar nota de voz"
+        (click)="enviarGrabacion()">
+      </ion-icon>
+
+    </ion-col>
+
+  </ion-row>
+
+</div>

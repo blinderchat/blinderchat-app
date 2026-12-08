@@ -1,0 +1,363 @@
+:host {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #0F0F0F;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.chat-header {
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    height: 13vh;
+
+    background-color: #007AEA;
+
+    display: flex;
+    align-items: center;
+
+    z-index: 10000;
+
+    overflow: hidden;
+
+    /*
+     * Android desplaza el visualViewport cuando empieza
+     * a escribir. Compensamos ese desplazamiento.
+     */
+    transform: translate3d(
+        0,
+        var(--chat-viewport-offset-top, 0px),
+        0
+    );
+
+    -webkit-transform: translate3d(
+        0,
+        var(--chat-viewport-offset-top, 0px),
+        0
+    );
+
+    &.ios {
+        height: 140px;
+    }
+}
+
+
+.header-row {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: 10px;
+
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+}
+
+
+.volver {
+    color: white;
+
+    font-size: 28px;
+
+    margin: 0 16px 0 14px;
+
+    padding: 6px;
+
+    position: relative;
+
+    z-index: 10001;
+
+    flex-shrink: 0;
+
+    cursor: pointer;
+
+    &.ios {
+        margin-top: 0;
+    }
+}
+
+
+.name-container {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    min-width: 0;
+
+    margin-top: 0;
+
+    // Hueco para el icono de opciones de la derecha
+    padding-right: 70px;
+
+    &.ios {
+        margin-top: 0;
+    }
+}
+
+
+.name {
+    font-family: 'DMSans-Regular';
+
+    color: white;
+
+    font-size: 26px;
+
+    margin-left: 0;
+
+    min-width: 0;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    margin-top: 0;
+}
+
+
+.puntos {
+    // Opciones del chat: tres puntos verticales blancos (como en otras apps de
+    // mensajería), con zona de pulsación amplia y sombra al tocar.
+    font-size: 24px;
+    color: #ffffff;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+
+    &:active {
+        background-color: rgba(255, 255, 255, 0.18);
+    }
+
+    margin-top: 0;
+
+    position: absolute;
+
+    right: 0;
+
+    margin-right: 16px;
+
+    &.ios {
+        margin-top: 0;
+    }
+}
+
+
+.elipse {
+    transform: scale(0.25);
+
+    margin-top: 1px;
+
+    margin-left: -27px;
+}
+
+
+/* =========================================================
+   CONTENIDO DEL CHAT
+   ========================================================= */
+
+ion-content.chat-content {
+    --background: #0F0F0F;
+    --padding-top: 0;
+    --padding-bottom: 0;
+    --padding-start: 0;
+    --padding-end: 0;
+
+    position: fixed;
+    top: 13vh;
+    left: 0;
+    right: 0;
+    bottom: auto;
+
+    height: calc(var(--chat-footer-top, 100vh) - 13vh);
+
+    overflow: hidden;
+    box-sizing: border-box;
+    display: block;
+
+    &.ios {
+        top: 140px;
+        height: calc(var(--chat-footer-top, 100vh) - 140px);
+    }
+}
+
+ion-content.chat-content::part(scroll) {
+    overflow: hidden;
+}
+
+.chat-wrapper {
+    width: 90%;
+    height: calc(var(--chat-viewport-height, 100dvh) - 13vh);
+    min-height: 0;
+    margin: 0 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    padding-top: 0;
+    // Hueco final = lo que tapan la barra y el teclado (lo calcula la barra).
+    padding-bottom: var(--chat-espacio-abajo, 110px);
+    overscroll-behavior-y: contain;
+
+    &.ios {
+        padding-top: 140px;
+    }
+}
+
+
+/* =========================================================
+   ELEMENTOS ANTIGUOS DEL CHAT
+   ========================================================= */
+
+.scroll-container {
+    overflow-y: auto;
+
+    height: calc(100vh - 13vh);
+
+    padding: 16px;
+}
+
+
+.container {
+    margin-top: 50px;
+}
+
+
+/* =========================================================
+   COMPATIBILIDAD CON EL FOOTER ANTIGUO
+   ========================================================= */
+
+.send {
+    width: 90%;
+
+    height: 5vh;
+
+    margin: auto;
+
+    ion-row {
+        ion-col {
+            display: flex;
+
+            align-items: center;
+
+            input {
+                width: 100%;
+
+                height: 35px;
+
+                background-color: #202020;
+
+                border-radius: 6px;
+
+                font-family: 'DMSans-Regular';
+
+                font-size: 15px;
+
+                color: white;
+
+                border: none;
+
+                padding: 5px 10px;
+            }
+
+            input:focus {
+                outline: none;
+            }
+
+            ion-icon {
+                font-size: 35px;
+            }
+        }
+    }
+}
+
+
+
+
+
+
+
+
+
+
+// Cabecera de grupo: nombre y, debajo, los miembros.
+.name-container.grupo {
+    flex-direction: column;
+    align-items: flex-start;
+    cursor: pointer;
+
+    .name {
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .miembros {
+        max-width: 100%;
+        margin-top: 2px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: #a9a9a9;
+        font-family: 'DMSans-Regular';
+        font-size: 11px;
+    }
+}
+
+
+// Insignia de la cuenta oficial del equipo de Blinder Chat
+.name-container .staff {
+    flex: 0 0 auto;
+    margin-left: 6px;
+    font-size: 20px;
+    color: #4FA8FF;
+    align-self: center;
+}
+
+
+/* =========================================================
+   iPHONE
+   La cabecera mide 140 px (incluye la zona de la hora y la
+   batería); la conversación empieza justo debajo y termina
+   justo encima de la barra de escribir, con o sin teclado.
+   ========================================================= */
+
+:host-context(.plataforma-ios) {
+    .chat-header {
+        height: 140px;
+        transform: none;
+        -webkit-transform: none;
+    }
+
+    // De la cabecera hasta abajo del todo; el hueco final (barra + teclado)
+    // lo pone --chat-espacio-abajo, que calcula la barra de escribir.
+    ion-content.chat-content {
+        top: 140px;
+        bottom: 0;
+        height: auto;
+    }
+
+    .chat-wrapper,
+    .chat-wrapper.ios {
+        height: 100%;
+        padding-top: 8px;
+        padding-bottom: var(--chat-espacio-abajo, 110px);
+        -webkit-overflow-scrolling: touch;
+    }
+}

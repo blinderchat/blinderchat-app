@@ -1,0 +1,70 @@
+<ion-content>
+	<div class="cabecera-app" [class.ios]="utilities?.getPlatform() === 'ios'">
+		<div class="header-row">
+			<ion-icon class="volver" name="arrow-back-outline" (click)="volver()" [attr.aria-label]="'grupos-volver' | translate"></ion-icon>
+			<p class="title">{{'crear-grupo' | translate}}</p>
+		</div>
+	</div>
+
+	<div class="main-wrap">
+		<form [formGroup]="form" (ngSubmit)="crearGrupo()">
+
+			<p class="label">{{ 'nombre-grupo' | translate }}</p>
+			<input type="text" formControlName="nombre" maxlength="60"
+				   [placeholder]="'nombre-grupo' | translate" autocomplete="off">
+
+			<p class="label">{{ 'descripcion' | translate }} <span class="opcional">{{ 'grupos-opcional' | translate }}</span></p>
+			<input type="text" formControlName="descripcion" maxlength="255"
+				   [placeholder]="'escribe' | translate" autocomplete="off">
+
+			<p class="label">
+				{{ 'integrantes' | translate }}
+				<span class="contador" *ngIf="seleccionados.size">{{ seleccionados.size }}</span>
+			</p>
+
+			<!-- Miembros elegidos -->
+			<div class="elegidos" *ngIf="elegidos.length">
+				<ion-chip *ngFor="let c of elegidos" (click)="alternar(c)">
+					<ion-label>{{ c.nombre }}</ion-label>
+					<ion-icon name="close-circle"></ion-icon>
+				</ion-chip>
+			</div>
+
+			<div class="buscador">
+				<ion-icon name="search-outline"></ion-icon>
+				<input type="search" [(ngModel)]="busqueda" [ngModelOptions]="{ standalone: true }"
+					   [placeholder]="'busca-integrante' | translate" autocomplete="off">
+			</div>
+
+			<div class="lista">
+				<p class="vacio" *ngIf="cargando">{{ 'grupos-cargando-contactos' | translate }}</p>
+				<p class="vacio" *ngIf="!cargando && contactos.length === 0">
+					{{ 'grupos-sin-contactos' | translate }}
+				</p>
+				<p class="vacio" *ngIf="!cargando && contactos.length && contactosFiltrados.length === 0">
+					{{ 'grupos-sin-coincidencias' | translate: { busqueda: busqueda } }}
+				</p>
+
+				<button type="button" class="contacto" *ngFor="let c of contactosFiltrados"
+						[class.activo]="seleccionados.has(c.id)" (click)="alternar(c)">
+					<span class="inicial">{{ c.nombre.charAt(0).toUpperCase() }}</span>
+					<span class="nombres">
+						<span class="nombre">{{ c.nombre }}</span>
+						<span class="original" *ngIf="c.original && c.original !== c.nombre">{{ c.original }}</span>
+					</span>
+					<ion-icon [name]="seleccionados.has(c.id) ? 'checkmark-circle' : 'ellipse-outline'"></ion-icon>
+				</button>
+			</div>
+
+			<div class="cifrado">
+				<ion-icon name="lock-closed"></ion-icon>
+				<span>{{ 'grupos-aviso-cifrado-nuevo' | translate }}</span>
+			</div>
+
+			<button type="submit" class="crear" [disabled]="!puedeCrear">
+				<ion-spinner *ngIf="creando" name="crescent"></ion-spinner>
+				<span *ngIf="!creando">{{ 'crear-grupo' | translate }}</span>
+			</button>
+		</form>
+	</div>
+</ion-content>

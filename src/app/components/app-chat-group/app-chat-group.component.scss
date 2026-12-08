@@ -1,0 +1,54 @@
+ .chat {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	margin-bottom: 25px;
+
+	.circle {
+		width: 18px;
+		height: 18px;
+		border-radius: 50px;
+		background-color: #EBF23E;
+		box-shadow: 0px 0px 11px #E4E6A198;
+	}
+
+	p {
+		font-family: 'DMSans-Regular';
+		font-size: 15px;
+		color: white;
+		margin: 0;
+		margin-left: 10px;
+	}
+} 
+
+// ion-item{
+// 	.title{
+// 			font-size: 16px;
+// 			font-weight: bold;
+// 			color:var(--ion-color-primary);
+// 	}
+// 	.subtitle{
+// 			font-size: 12px;
+// 			color:#383838;
+// 	}
+// 	.hora{
+// 			font-size: 10px;
+// 			color:#383838;
+// 	}
+// }
+
+// .mensajes{
+// 	padding-left: 3vw;
+// 	ion-badge{
+// 			font-size: 10px;
+// 			border-radius: 50%;
+// 			width: 20px;
+// 			height: 20px;
+// 			text-align: center;
+// 			padding-top: 4px;
+// 			padding-left: 3px;
+// 	}
+// }
+// .right{
+// 	max-width: 13vw;
+// }

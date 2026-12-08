@@ -1,0 +1,285 @@
+ion-content {
+	--background: #0F0F0F;
+
+	.header {
+		width: 100%;
+		height: 13vh;
+		background-color: #007AEA;
+		// Fija arriba al deslizar la lista de chats
+		position: sticky;
+		top: 0;
+		z-index: 20;
+
+		&.ios {
+			height: 140px;
+		}
+
+		ion-row {
+			position: absolute;
+			width: 100%;
+			bottom: 10px;
+
+			ion-col {
+				display: flex;
+				align-items: center;
+
+				.title {
+					font-family: 'DMSans-Regular';
+					font-size: 26px;
+					color: white;
+					margin: 0;
+					margin-left: 20px;
+				}
+
+				.grupo-link {
+					position: relative;
+					display: flex !important;
+					align-items: center !important;
+
+					p {
+						font-family: 'DMSans-Regular' !important;
+						font-size: 26px !important;
+						line-height: 1 !important;
+						color: white !important;
+						margin: 0 !important;
+						margin-right: 20px !important;
+						cursor: pointer;
+					}
+				}
+
+				ion-icon {
+					font-size: 30px;
+					margin-right: 20px;
+				}
+			}
+		}
+	}
+
+	.main-wrap {
+		width: 90%;
+		margin: 0 auto;
+		margin-top: 18px;
+
+		.plus {
+			position: absolute;
+			bottom: 5%;
+			right: 10%;
+
+			ion-icon {
+				font-size: 60px;
+			}
+		}
+
+		.alert {
+			width: 100%;
+			height: 80px;
+			border: 1px solid white;
+			border-radius: 6px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			ion-row {
+
+				ion-col {
+					display: flex;
+					align-items: center;
+
+					ion-icon {
+						font-size: 30px;
+					}
+
+					p {
+						font-family: 'DMSans-Medium';
+						font-size: 14px;
+						color: white;
+					}
+				}
+			}
+		}
+
+		// El primer chat justo debajo de la barra (antes quedaba un hueco grande).
+		.alert {
+			margin-bottom: 20px;
+		}
+
+		.chats {
+			margin-top: 0;
+
+			.chat {
+				display: flex;
+				flex-direction: row;
+				align-items: center;
+				margin-bottom: 25px;
+				position: relative;
+
+				> div {
+					display: flex;
+					flex-direction: row;
+					align-items: center;
+					width: 100%;
+					position: relative;
+				}
+
+				.circle {
+					width: 34px;
+					height: 34px;
+					background-color: #007AEA;
+					position: relative;
+					flex-shrink: 0;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+
+					clip-path: polygon(
+						50% 0%,
+						57% 8%,
+						65% 3%,
+						70% 12%,
+						80% 7%,
+						80% 18%,
+						92% 15%,
+						88% 27%,
+						100% 32%,
+						92% 40%,
+						98% 50%,
+						92% 60%,
+						100% 68%,
+						88% 73%,
+						92% 85%,
+						80% 82%,
+						80% 93%,
+						70% 88%,
+						65% 97%,
+						57% 92%,
+						50% 100%,
+						43% 92%,
+						35% 97%,
+						30% 88%,
+						20% 93%,
+						20% 82%,
+						8% 85%,
+						12% 73%,
+						0% 68%,
+						8% 60%,
+						2% 50%,
+						8% 40%,
+						0% 32%,
+						12% 27%,
+						8% 15%,
+						20% 18%,
+						20% 7%,
+						30% 12%,
+						35% 3%,
+						43% 8%
+					);
+				}
+
+				.circle::after {
+					content: "";
+					position: absolute;
+					width: 11px;
+					height: 6px;
+					border-left: 4px solid #20E060;
+					border-bottom: 4px solid #20E060;
+					transform: rotate(-45deg);
+					top: 10px;
+					left: 11px;
+				}
+
+				p {
+					font-family: "DMSans-Regular";
+					font-size: 15px;
+					line-height: normal;
+					color: white;
+					margin: 0;
+					margin-left: 18px;
+				}
+
+				// Nombre + frase de estado en la misma línea (el estado se corta con "…").
+				.nombre-chat {
+					display: flex;
+					align-items: center;
+					min-width: 0;
+					flex: 1;
+					padding-right: 56px;
+
+					.nombre {
+						flex-shrink: 0;
+						max-width: 60%;
+						overflow: hidden;
+						text-overflow: ellipsis;
+						white-space: nowrap;
+					}
+				}
+
+				.estado-chat {
+					margin-left: 12px;
+					min-width: 0;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					white-space: nowrap;
+					color: #8E8E93;
+					font-size: 13px;
+				}
+
+				// Cuenta oficial del equipo de Blinder Chat
+				.staff {
+					display: inline-flex;
+					align-items: center;
+					gap: 3px;
+					margin-left: 6px;
+					padding: 1px 7px 1px 5px;
+					border-radius: 10px;
+					background: rgba(0, 122, 234, 0.18);
+					color: #4FA8FF;
+					font-size: 11px;
+					font-weight: 600;
+					vertical-align: middle;
+
+					ion-icon {
+						font-size: 13px;
+					}
+				}
+
+				// Mensajes sin leer: círculo rojo con el número
+				.circle2 {
+					position: absolute;
+					right: 0;
+					margin-right: 16px;
+					min-width: 22px;
+					height: 22px;
+					padding: 0 6px;
+					box-sizing: border-box;
+					border-radius: 11px;
+					background-color: #FF3B30;
+					box-shadow: 0 0 8px rgba(255, 59, 48, 0.45);
+					color: white;
+					font-family: 'DMSans-Regular';
+					font-size: 12px;
+					font-weight: 700;
+					line-height: 22px;
+					text-align: center;
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					z-index: 2;
+				}
+			}
+		}
+	}
+}
+
+
+
+.aviso-grupos {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #FF3B30;
+    box-shadow: 0 0 8px rgba(255, 59, 48, 0.45);
+    margin-left: 0px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+

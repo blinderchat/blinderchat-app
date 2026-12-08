@@ -1,0 +1,166 @@
+ion-content {
+        --background: #0F0F0F;
+
+        .header {
+                width: 100%;
+                height: 13vh;
+                background-color: #007AEA;
+                position: relative;
+
+                &.ios {
+                        height: 140px;
+                }
+
+                .volver {
+                        font-family: 'DMSans-Regular';
+                        font-size: 12px;
+                        color: #E4E4E4;
+                        margin: 0;
+                        padding: 25px 25px;
+
+                        &.ios {
+                                padding-top: 60px;
+                        }
+                }
+
+                ion-row {
+                        position: absolute;
+                        width: 100%;
+                        bottom: 10px;
+                        align-items: center;
+
+                        ion-col {
+                                display: flex;
+                                align-items: center;
+
+                                .title {
+                                        font-family: 'DMSans-Regular';
+                                        font-size: 26px;
+                                        color: white;
+                                        margin: 0 0 0 20px;
+                                }
+
+                                .boton-crear-grupo {
+                                        margin-right: 18px;
+                                        font-size: 32px;
+                                        color: white;
+                                        cursor: pointer;
+                                }
+                        }
+                }
+        }
+
+        .main-wrap {
+                width: 90%;
+                margin: 0 auto;
+                padding: 2vh 0 40px;
+
+                .cargando {
+                        color: #8a8a8a;
+                        font-family: 'DMSans-Regular';
+                }
+
+                .grupo {
+                        display: flex;
+                        align-items: center;
+                        gap: 14px;
+                        width: 100%;
+                        padding: 14px 0;
+                        border: none;
+                        border-bottom: 1px solid #1c1c1c;
+                        background: transparent;
+                        text-align: left;
+
+                        .inicial {
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
+                                flex: 0 0 auto;
+                                width: 46px;
+                                height: 46px;
+                                border-radius: 50%;
+                                background-color: #202020;
+                                color: #CBEA00;
+                                font-family: 'DMSans-Bold';
+                                font-size: 18px;
+                        }
+
+                        .grupo-info {
+                                display: flex;
+                                flex-direction: column;
+                                flex: 1;
+                                min-width: 0;
+
+                                .nombre {
+                                        overflow: hidden;
+                                        text-overflow: ellipsis;
+                                        white-space: nowrap;
+                                        color: white;
+                                        font-family: 'DMSans-Medium';
+                                        font-size: 17px;
+                                }
+
+                                .descripcion {
+                                        margin-top: 2px;
+                                        overflow: hidden;
+                                        text-overflow: ellipsis;
+                                        white-space: nowrap;
+                                        color: #8a8a8a;
+                                        font-family: 'DMSans-Regular';
+                                        font-size: 13px;
+                                }
+                        }
+
+                        .mensajes-nuevos-grupo {
+                                flex: 0 0 auto;
+                                min-width: 22px;
+                                padding: 0 7px;
+                                border-radius: 11px;
+                                background-color: #FF3B30;
+                                color: white;
+                                font-family: 'DMSans-Bold';
+                                font-size: 12px;
+                                line-height: 22px;
+                                text-align: center;
+                        }
+                }
+
+                .sin-grupos {
+                        display: flex;
+                        flex-direction: column;
+                        align-items: center;
+                        padding: 12vh 12px 0;
+                        text-align: center;
+
+                        ion-icon {
+                                font-size: 56px;
+                                color: #007AEA;
+                        }
+
+                        .titulo {
+                                margin: 16px 0 6px;
+                                color: white;
+                                font-family: 'DMSans-Bold';
+                                font-size: 18px;
+                        }
+
+                        .texto {
+                                margin: 0 0 24px;
+                                color: #8a8a8a;
+                                font-family: 'DMSans-Regular';
+                                font-size: 14px;
+                        }
+
+                        .crear {
+                                height: 46px;
+                                padding: 0 28px;
+                                border: none;
+                                border-radius: 10px;
+                                background-color: #007AEA;
+                                color: white;
+                                font-family: 'DMSans-Bold';
+                                font-size: 15px;
+                        }
+                }
+        }
+}

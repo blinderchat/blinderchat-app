@@ -1,0 +1,16 @@
+{
+    "appId": "com.blinderchat.chat",
+    "appName": "Blinder Chat",
+    "webDir": "www",
+    "bundledWebRuntime": false,
+    "plugins": {
+        "Keyboard": {
+            "resize": "body"
+        },
+        "PushNotifications": {
+            "presentationOptions": [
+                "badge"
+            ]
+        }
+    }
+}
